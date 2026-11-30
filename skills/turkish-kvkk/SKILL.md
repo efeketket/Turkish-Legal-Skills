@@ -13,7 +13,7 @@ description: >-
   ilişkin girdiler Türkiye'de kişisel veri incelemesine işaret ettiğinde kullan.
 license: MIT
 metadata:
-  version: "0.9.0"
+  version: "0.9.1"
   stage-3: "methodology-approved"
   stage-4: "methodology-approved"
   stage-5: "intake-approved"

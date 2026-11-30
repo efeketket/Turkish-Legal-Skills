@@ -27,6 +27,12 @@ GAPS = "Açık kayıtlar ve sonraki aşamaya devir"
 DEADLINES = "Cevap ve şikâyet süreleri"
 SOURCES = "Hukuki kaynak kaydı"
 DECISIONS = ("Kabul", "Kısmi kabul", "Ret", "Kısmi ret", "Karar yok")
+PROCEDURE = ("Usulüne uygun", "Eksik", "Doğrulanamadı")
+DECISION = "Esasa ilişkin karar, tarih ve iç gerekçe"
+CHANNEL = "Kanal, özgülenmiş yöntem ve Tebliğ m. 5/1 dayanağı"
+ELEMENTS = "Zorunlu unsurlar ve ekler · m. 5/2–3"
+DAY_NAMES = {5: "Cumartesi", 6: "Pazar"}
+FIXED_HOLIDAYS = {(1, 1), (23, 4), (1, 5), (19, 5), (15, 7), (30, 8), (29, 10)}
 
 
 def dates(value):
@@ -74,9 +80,8 @@ class StageSevenExamples(unittest.TestCase):
             self.assertEqual(stage_3.upstream_rows(sample, section), [])
 
     def test_notice_keeps_actual_recipient_indirect_timing_and_consent_evidence(self):
-        notice, = self.table(self.sample, NOTICE)
-        timeline, = self.table(self.sample, TIMING)
-        self.assertEqual(notice["Devir no."], timeline["Devir no."])
+        notice, = [row for row in self.table(self.sample, NOTICE) if row["Devir no."] == "4"]
+        timeline, = [row for row in self.table(self.sample, TIMING) if row["Devir no."] == "4"]
         self.assertIn("Takvim işletmecisi", notice["Alıcı grubu ve aktarım amacı"])
         finding = notice["Fiilî karşılaştırma, kaynak ve açık kayıt"]
         self.assertIn("SMS sağlayıcısı", finding)
@@ -109,11 +114,11 @@ class StageSevenExamples(unittest.TestCase):
         omitted_reason = answers["2"]
         pending_delivery = answers["3"]
         unexplained_rejection = answers["4"]
-        self.assertTrue(omitted_reason["Karar, tarih ve iç gerekçe"].startswith("Kabul"))
+        self.assertTrue(omitted_reason[DECISION].startswith("Kabul"))
         self.assertIn("yöntem gerekçesi açıklanmamış", omitted_reason["İmha yöntemi ve açıklanan gerekçesi"])
         self.assertIn("gerekçe", pending_delivery["Yanıt içeriği ve gönderim"].lower())
         self.assertIn("Teslim ve öğrenme kanıtı açık", pending_delivery["Teslim veya öğrenme"])
-        self.assertTrue(unexplained_rejection["Karar, tarih ve iç gerekçe"].startswith("Ret"))
+        self.assertTrue(unexplained_rejection[DECISION].startswith("Ret"))
         self.assertIn("ret gerekçesi yok", unexplained_rejection["İlgili kişiye açıklanan karar gerekçesi"])
         for number, gap in (("2", "E-021"), ("3", "E-022"), ("4", "E-105")):
             self.assertEqual(stage_3.ids(answers[number]["Kanıt kapsamı, durum ve açık kayıt"], "E"), {gap})
@@ -158,101 +163,173 @@ class StageSevenExamples(unittest.TestCase):
         self.assertIn("E-011’e dahil değildir", recipient["Devralınan durum, kanıt sınırı ve etkisi"])
 
     def test_notice_lists_data_categories_and_flags_combined_consent(self):
-        notice, = self.table(self.sample, NOTICE)
+        notice = {row["Devir no."]: row for row in self.table(self.sample, NOTICE)}["4"]
         categories = notice["İşlenen kişisel veriler ve kategorileri"]
         self.assertIn("listelenmemiş", categories)
         self.assertEqual(stage_3.ids(categories, "E"), {"E-108"})
-        timeline, = self.table(self.sample, TIMING)
+        timeline = {row["Devir no."]: row for row in self.table(self.sample, TIMING)}["4"]
         separation = timeline["2026/347 metin ve beyan ayrımı"]
         self.assertIn("karşılamıyor", separation)
         self.assertIn("H-105", stage_3.ids(separation, "H"))
         method = METHOD.read_text(encoding="utf-8")
-        for rule in ("ayrı beyan", "başka bir hukuki sebebe",
-                     "okunduğuna ilişkin geri bildirimi açık rıza olarak kaydetme"):
+        for rule in ("ayrı beyan", "okunduğuna ilişkin geri bildirimi açık rıza olarak kaydetme"):
             self.assertIn(rule, method)
+
+    def test_consent_is_not_requested_as_a_backup_to_another_processing_condition(self):
+        method = METHOD.read_text(encoding="utf-8")
+        self.assertNotIn("ayrıca açık rıza istenmesini fark olarak kaydet", method)
+        for rule in ("Önce açık rıza dışındaki işleme şartlarını", "yedek veya alternatif hukuki sebep",
+                     "her amacın hukuki sebebini ayrı", "başka bir işleme şartı bulunmadığında",
+                     "Aşama 4 kaydıyla çelişen rıza talebi için ayrı açık kayıt"):
+            self.assertIn(rule, method)
+        timeline = {row["Devir no."]: row for row in self.table(self.sample, TIMING)}["6"]
+        self.assertIn("karşılanıyor", timeline["2026/347 metin ve beyan ayrımı"])
+        request = timeline["Rıza talebi ve Aşama 4 işleme şartı"]
+        self.assertTrue(request.startswith("Uygun değil"))
+        self.assertIn("m. 5/2-c", request)
+        self.assertEqual(stage_3.ids(request, "E"), {"E-112"})
+        self.assertIn("H-106", stage_3.ids(request, "H"))
+
+    def test_general_notice_and_vague_recipient_wording_are_flagged(self):
+        method = METHOD.read_text(encoding="utf-8")
+        self.assertIn("tek ve genel bir amaç açıklaması", method)
+        self.assertIn("“üçüncü kişilere aktarım”", method)
+        notice = {row["Devir no."]: row for row in self.table(self.sample, NOTICE)}["6"]
+        self.assertIn("Üç faaliyet tek amaç", notice["Amaç ve kapsadığı faaliyetler"])
+        self.assertEqual(stage_3.ids(notice["Amaç ve kapsadığı faaliyetler"], "E"), {"E-110"})
+        self.assertIn("“üçüncü kişilere aktarılabilir”", notice["Alıcı grubu ve aktarım amacı"])
+        self.assertEqual(stage_3.ids(notice["Alıcı grubu ve aktarım amacı"], "E"), {"E-111"})
+        source, = [row for row in self.table(self.sample, SOURCES) if row["Kaynak kimliği"] == "H-106"]
+        self.assertIn("Mart 2026", source["Yayım ve sürüm"])
+        self.assertEqual(stage_3.ids(source["Erişim durumu ve işlem tarihi kontrolü"], "E"), {"E-115"})
 
     def test_complaint_periods_follow_decision_2019_9(self):
         method = METHOD.read_text(encoding="utf-8")
         self.assertNotIn("başvurudan itibaren 60 gün üst sınırını kontrol et", method)
+        self.assertIn("Cevap süresinin son günü, şikâyet yolunun açıldığı gün değildir", method)
         for sample in (self.sample, self.requests):
             for row in self.table(sample, DEADLINES):
                 with self.subTest(application=row["Başvuru no."], status=row["Cevap durumu"]):
                     filed, = dates(row["Başvuru tarihi"])
                     status = row["Cevap durumu"]
-                    period = row["Şikâyet süresi"]
-                    self.assertEqual(dates(row["Cevap süresinin sonu"]), [filed + timedelta(30)])
+                    opened = row["Şikâyet yolunun açıldığı tarih"]
+                    last = row["Şikâyet için son gün"]
+                    self.assertEqual(dates(row["Cevap süresinin son günü"]), [filed + timedelta(30)])
                     if status.startswith("Süresinde cevap"):
                         learned, *_ = dates(row["Öğrenme tarihi ve kanıtı"])
                         self.assertLessEqual(learned, filed + timedelta(30))
-                        self.assertEqual(dates(period), [learned + timedelta(30)])
-                        self.assertIn("60 gün sınırı uygulanmaz", period)
+                        self.assertEqual(dates(opened), [learned])
+                        self.assertEqual(dates(last), [learned + timedelta(30)])
+                        self.assertIn("60 gün sınırı uygulanmaz", last)
                     elif status.startswith(("Cevap yok", "Süre sonrası cevap")):
-                        self.assertEqual(dates(period), [filed + timedelta(30), filed + timedelta(60)])
+                        self.assertEqual(dates(opened), [filed + timedelta(31)])
+                        self.assertGreater(dates(opened)[0], dates(row["Cevap süresinin son günü"])[0])
+                        self.assertEqual(dates(last), [filed + timedelta(60)])
                         self.assertLessEqual(filed + timedelta(30), REPORT_DATE)
                     elif status.startswith("Teslim kanıtı yok"):
                         self.assertEqual(dates(row["Öğrenme tarihi ve kanıtı"]), [])
-                        self.assertIn("başlatılmadı", period)
+                        self.assertIn("başlatılmadı", opened)
+                        self.assertEqual(dates(last), [])
                     else:
                         self.assertTrue(status.startswith("Süre devam ediyor"))
                         self.assertGreater(filed + timedelta(30), REPORT_DATE)
-                        self.assertIn("başlamadı", period)
+                        self.assertEqual((opened, last), ("Başlamadı", "Başlamadı"))
         rows = self.table(self.requests, DEADLINES)
         statuses = {row["Cevap durumu"].split(" · ")[0] for row in rows}
-        self.assertLessEqual({"Süresinde cevap", "Süre sonrası cevap", "Cevap yok"}, statuses)
+        self.assertLessEqual({"Süresinde cevap", "Süre sonrası cevap", "Cevap yok", "Süre devam ediyor"}, statuses)
         late, = [row for row in rows if row["Cevap durumu"].startswith("Süre sonrası")]
-        self.assertIn("bekleme zorunluluğu yok", late["Şikâyet süresi"])
+        self.assertIn("bekleme zorunluluğu yok", late["Şikâyet yolunun açıldığı tarih"])
 
-    def test_channels_and_representation_are_checked_before_a_decision(self):
+    def test_deadlines_on_weekends_or_holidays_are_flagged_without_extension(self):
+        method = METHOD.read_text(encoding="utf-8")
+        self.assertIn("uzamayı kendiliğinden uygulama", method)
+        flagged = 0
+        for sample, gap in ((self.sample, "E-114"), (self.requests, "E-204")):
+            for row in self.table(sample, DEADLINES):
+                for column in ("Cevap süresinin son günü", "Şikâyet için son gün"):
+                    for day in dates(row[column]):
+                        if day.weekday() in DAY_NAMES or (day.day, day.month) in FIXED_HOLIDAYS:
+                            with self.subTest(application=row["Başvuru no."], column=column):
+                                flagged += 1
+                                self.assertIn(DAY_NAMES.get(day.weekday(), "tatil"), row[column])
+                                self.assertIn(gap, stage_3.ids(row[column] + " " + row["Kanıt ve açık kayıt"], "E"))
+        self.assertGreaterEqual(flagged, 5)
+
+    def test_channels_designated_method_and_mandatory_elements(self):
         method = METHOD.read_text(encoding="utf-8")
         for channel in ("yazılı başvuru", "kayıtlı elektronik posta (KEP)", "güvenli elektronik imza", "mobil imza",
                         "sisteminde kayıtlı elektronik posta adresi",
                         "başvuru amacına yönelik geliştirilmiş yazılım veya uygulama"):
             self.assertIn(channel, method)
-        self.assertIn("otomatik zorunlu tutma", method)
+        for rule in ("katı bir geçerlilik filtresi gibi uygulama", "ilgili kişiye bildirilmiş mi",
+                     "erişim güçlüğü veya fiilî imkânsızlık", "yazılı başvuruda imzayı",
+                     "tebligata esas yerleşim yeri veya iş yeri adresini", "konuya ilişkin bilgi ve belgeleri",
+                     "gereksiz ek kişisel veri istenmesini haklı kılmaz", "otomatik zorunlu tutma"):
+            self.assertIn(rule, method)
         requests = {row["Başvuru no."]: row for row in self.table(self.requests, REQUESTS)}
         answers = {row["Başvuru no."]: row for row in self.table(self.requests, ANSWERS)}
-        deadlines = {row["Başvuru no."]: row for row in self.table(self.requests, DEADLINES)}
-        for number, gap in (("1", "E-201"), ("2", "E-202"), ("3", "E-203")):
-            with self.subTest(application=number):
-                self.assertEqual(stage_3.ids(requests[number]["Kanıt ve açık kayıt"], "E"), {gap})
-                self.assertTrue(answers[number]["Karar, tarih ve iç gerekçe"].startswith("Karar yok"))
-        self.assertIn("Kayıtlı olmayan e-posta", requests["1"]["Kanal ve Tebliğ m. 5 dayanağı"])
-        self.assertIn("belirsiz", requests["2"]["Kanal ve Tebliğ m. 5 dayanağı"])
-        self.assertIn("Doğrulanamadı", requests["3"]["Kimlik veya temsil kontrolü ve maskeleme"])
-        for number in ("1", "2"):
-            self.assertIn("Koşullu", deadlines[number]["Cevap süresinin sonu"])
-        portal = [row for row in self.table(self.sample, REQUESTS)
-                  if "Test portalı" in row["Kanal ve Tebliğ m. 5 dayanağı"]]
+        self.assertIn("erişilebilir", requests["1"][CHANNEL])
+        self.assertTrue(answers["1"]["Usul yönünden durum"].startswith("Eksik"))
+        self.assertIn("erişim yok", requests["2"][CHANNEL])
+        self.assertTrue(answers["2"]["Usul yönünden durum"].startswith("Usulüne uygun"))
+        self.assertIn("alternatif yöntem", answers["2"]["Usul yönünden durum"])
+        self.assertIn("İmza yok", requests["7"][ELEMENTS])
+        self.assertIn("adres yok", requests["8"][ELEMENTS])
+        self.assertIn("yetkisi doğrulanamadı", requests["3"]["Kimlik veya temsil kontrolü ve maskeleme"])
+        portal = [row for row in self.table(self.sample, REQUESTS) if "Test portalı" in row[CHANNEL]]
         self.assertEqual(len(portal), 2)
         self.assertTrue(all("E-109" in stage_3.ids(row["Kanıt ve açık kayıt"], "E") for row in portal))
 
-    def test_each_request_gets_its_own_decision_and_third_party_data_is_separated(self):
+    def test_incomplete_applications_get_a_delivered_procedural_reply(self):
+        method = METHOD.read_text(encoding="utf-8")
+        self.assertIn("Eksik veya usule uygun olmayan başvuruyu yanıtsız bırakma", method)
         for sample in (self.sample, self.requests):
             for row in self.table(sample, ANSWERS):
-                self.assertTrue(row["Karar, tarih ve iç gerekçe"].startswith(DECISIONS))
+                self.assertTrue(row["Usul yönünden durum"].startswith(PROCEDURE))
+                self.assertTrue(row[DECISION].startswith(DECISIONS))
+        answers = {row["Başvuru no."]: row for row in self.table(self.requests, ANSWERS)}
+        for number, kind in (("1", "Gerekçeli usul cevabı"), ("3", "Eksiklik bildirimi"),
+                             ("7", "Gerekçeli usul reddi"), ("8", "Eksiklik bildirimi")):
+            with self.subTest(application=number):
+                row = answers[number]
+                self.assertFalse(row["Usul yönünden durum"].startswith("Usulüne uygun"))
+                self.assertTrue(row["Usul bildirimi, gönderim ve teslim"].startswith(kind))
+                self.assertIn("teslim", row["Usul bildirimi, gönderim ve teslim"])
+                self.assertEqual(len(dates(row["Usul bildirimi, gönderim ve teslim"])), 1)
+                self.assertTrue(row[DECISION].startswith("Karar yok"))
+                self.assertNotEqual(row["Yanıt içeriği ve gönderim"], "Yanıt yok")
+
+    def test_each_request_gets_its_own_decision_and_third_party_data_is_separated(self):
         multiple = [row for row in self.table(self.requests, ANSWERS) if row["Başvuru no."] == "6"]
-        self.assertEqual({row["Karar, tarih ve iç gerekçe"].split(" · ")[0] for row in multiple},
-                         {"Kısmi kabul", "Kabul", "Ret"})
-        partial, = [row for row in multiple if row["Karar, tarih ve iç gerekçe"].startswith("Kısmi kabul")]
+        self.assertEqual({row[DECISION].split(" · ")[0] for row in multiple}, {"Kısmi kabul", "Kabul", "Ret"})
+        partial, = [row for row in multiple if row[DECISION].startswith("Kısmi kabul")]
         self.assertIn("maskelendi", partial["Ayrıştırma veya maskeleme olanağı"])
         rejection = {row["Başvuru no."]: row for row in self.table(self.sample, ANSWERS)}["4"]
         self.assertTrue(rejection["Ayrıştırma veya maskeleme olanağı"].startswith("Araştırılmadı"))
         gap, = [row for row in self.table(self.sample, GAPS) if row["Açık kayıt ve kaynak"].startswith("E-105")]
         self.assertIn("kısmi cevap", gap["Eksik olgu veya değerlendirme"])
 
-    def test_tebligh_source_comparison_stays_open_until_article_level_check(self):
+    def test_official_tebligh_text_is_usable_while_archive_and_amendment_checks_stay_open(self):
+        method = METHOD.read_text(encoding="utf-8")
+        self.assertIn("resmî metne dayanan incelemeyi durdurmaz", method)
+        self.assertIn("değişiklik notu görülmemesini değişiklik yapılmadığının kanıtı sayma", method)
         source, = [row for row in self.table(self.sample, SOURCES) if row["Kaynak kimliği"] == "H-103"]
         status = source["Erişim durumu ve işlem tarihi kontrolü"]
-        self.assertIn("30.11.2026", status)
         self.assertIn("30356", status)
-        self.assertIn("madde bazında karşılaştırma", status)
-        self.assertEqual(stage_3.ids(status, "E"), {"E-107"})
-        gap, = [row for row in self.table(self.sample, GAPS) if row["Açık kayıt ve kaynak"].startswith("E-107")]
-        self.assertIn("kesin sonuç verilmez", gap["Sorumlu taraf, hedef aşama ve devam koşulu"])
+        self.assertIn("m. 5–6 incelemesi bu resmî nüsha üzerinden yapılır", status)
+        self.assertIn("değişiklik yokluğunun kanıtı değildir", status)
+        self.assertEqual(stage_3.ids(status, "E"), {"E-107", "E-113"})
+        gaps = {row["Açık kayıt ve kaynak"].split(" · ")[0]: row for row in self.table(self.sample, GAPS)}
+        self.assertIn("durdurmaz", gaps["E-107"]["Sorumlu taraf, hedef aşama ve devam koşulu"])
+        self.assertNotIn("kesin sonuç verilmez", gaps["E-107"]["Sorumlu taraf, hedef aşama ve devam koşulu"])
+        self.assertIn("değişiklik yoktur kaydı oluşturulmaz", gaps["E-113"]["Sorumlu taraf, hedef aşama ve devam koşulu"])
+        requests = {row["Başvuru no."]: row for row in self.table(self.sample, REQUESTS)}
+        self.assertNotIn("E-107", stage_3.ids(requests["4"]["Kanıt ve açık kayıt"], "E"))
 
     def test_skill_routes_stage_seven_to_factual_preparation_only(self):
         skill = (stage_1.SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn('stage-7: "factual-preparation"', skill)
+        self.assertIn('version: "0.9.1"', skill)
         routing, = [line for line in skill.splitlines() if "references/stage-7-intake.md" in line]
         self.assertIn("olgusal hazırlık", routing)
         self.assertIn("Esaslı değerlendirme taslağı yalnız sentetik metodoloji incelemesinde", routing)
