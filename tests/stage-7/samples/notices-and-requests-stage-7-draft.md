@@ -2,7 +2,7 @@
 
 Rapor niteliği: Sentetik metodoloji taslağı
 
-27 Kasım 2026 · 30 Kasım 2026 `0.9.1` revizyonu · Beş ayrı sentetik dosyadan karşılaştırma örnekleri. Bu raporun yeni Aşama 7 kimlikleri `K-101`–`K-199`, `E-101`–`E-199` ve `H-101`–`H-199` aralığındadır. `Devredilebilir` kapsamlar için Aşama 2 ve 3 kararları senaryo varsayımıdır. K-101–K-108 bu kesitin kurgusal girdileridir. Önceki kayıtlar bağlantılı Aşama 6 örneklerinden gelir. Kaynak raporlardaki diğer kapsam ve açıklar kendi kayıtlarında izlenir.
+27 Kasım 2026 · 30 Kasım 2026 `0.9.2` revizyonu · Beş ayrı sentetik dosyadan karşılaştırma örnekleri. Bu raporun yeni Aşama 7 kimlikleri `K-101`–`K-199`, `E-101`–`E-199` ve `H-101`–`H-199` aralığındadır. `Devredilebilir` kapsamlar için Aşama 2 ve 3 kararları senaryo varsayımıdır. K-101–K-108 bu kesitin kurgusal girdileridir. Önceki kayıtlar bağlantılı Aşama 6 örneklerinden gelir. Kaynak raporlardaki diğer kapsam ve açıklar kendi kayıtlarında izlenir.
 
 ## Devir ve hazırlık
 
@@ -59,7 +59,7 @@ Rapor niteliği: Sentetik metodoloji taslağı
 
 ## İlgili kişi başvuruları
 
-| Başvuru no. | Devir no. | Hak ve talep kapsamı | Kanal, özgülenmiş yöntem ve Tebliğ m. 5/1 dayanağı | Zorunlu unsurlar ve ekler · m. 5/2–3 | Muhatap ve başvuru tarihi | Kimlik veya temsil kontrolü ve maskeleme | Kanıt ve açık kayıt |
+| Başvuru no. | Devir no. | Hak ve talep kapsamı | Kanal, özgülenmiş yöntem ve Tebliğ m. 5/1 dayanağı | Zorunlu unsurlar ve ekler · m. 5/2–3 | Muhatap ve ilk ulaşma veya tebliğ | Kimlik veya temsil kontrolü ve maskeleme | Kanıt ve açık kayıt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 2 | m. 11/1-e · Yok etme, ortam 2 ve 3 | Kanal açık · Özgülenmiş yöntem bilinmiyor · m. 5/1 dayanağı doğrulanmadı | Kayıt özeti isteniyor | KurguAtölye · 02.11.2026 · Tarih dayanağı açık | Kayıt özeti isteniyor. | [KurguAtölye Aşama 6][atolye] K-012 · Aşama 7 E-106 |
 | 2 | 3 | m. 11/1-e · İlk yok etme talebi, test ortam 2 | Test portalı · Başvuru amacına yönelik uygulama niteliği belgelenmedi · K-104 | Portal alanlarında ad, iletişim ve talep konusu var · K-104 | Veri sorumlusu · 18.11.2026 ulaşma | Sentetik hesap eşleşmesi, maskelenmiş kayıt · K-104 | K-104, H-101, H-103, E-109 · [Kanıt sınırları Aşama 6][sinir] K-022, E-021 |
@@ -77,12 +77,12 @@ Rapor niteliği: Sentetik metodoloji taslağı
 
 ## Cevap ve şikâyet süreleri
 
-| Başvuru no. | Başvuru tarihi | Cevap süresinin son günü | Cevap durumu | Öğrenme tarihi ve kanıtı | Şikâyet yolunun açıldığı tarih | Şikâyet için son gün | Kanıt ve açık kayıt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 02.11.2026 · Kanal ve tarih dayanağı açık | 02.12.2026 · Koşullu | Süresinde cevap · 10.11.2026 teslim | 10.11.2026 · Teslim kaydı öğrenme olarak doğrulanacak · K-013 | 10.11.2026 · Öğrenme · Koşullu | 10.12.2026 · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz · Koşullu | K-012, K-013, H-104, E-106 |
-| 2 | 18.11.2026 | 18.12.2026 | Süresinde cevap · Teslim K-022’de kayıtlı | 18.11.2026 · K-022 kaydının tarihi · Öğrenme olarak doğrulanacak | 18.11.2026 · Öğrenme · Koşullu | 18.12.2026 · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz · Koşullu | K-022, H-104 · Gerekçe eksikliği E-021’de ayrı |
-| 3 | 19.11.2026 | 19.12.2026 · Cumartesi · Tatil kuralı E-114 | Teslim kanıtı yok · Gönderim kayıtlı | Doğrulanamadı · K-023 | Öğrenmeye bağlı süre başlatılmadı | Teslim açığı kapanınca hesaplanır | K-023, H-104, E-022, E-114 |
-| 4 | 18.11.2026 · Yazılı başvuruda tebliğ | 18.12.2026 | Süresinde cevap · 21.11.2026 teslim | 21.11.2026 · Teslim kaydı · K-105 | 21.11.2026 · Öğrenme | 21.12.2026 · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz | K-105, H-104 · Ret gerekçesi ve kapsamı E-105’te ayrı |
+| Başvuru no. | İlk ulaşma veya tebliğ | Hukuken geçerli başvuru tarihi ve dayanağı | m. 13 cevap son günü · takvim hesabı | Cevap durumu | Öğrenme tarihi ve kanıtı | m. 14 şikâyet açılışı · takvim hesabı | m. 14 şikâyet son günü · takvim hesabı | İlk tarihe göre koşullu takip | Tatilden etkilenen uygulanabilir tarihler ve hukukçu kararı | Kanıt ve açık kayıt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 02.11.2026 · Bildirilen ilk tarih, alım dayanağı açık | Belirlenmedi · Kanal ve tarih E-106 | Belirlenmedi | Süre başlangıcı belirlenmedi · Cevap teslimi kayıtlı | Öğrenme doğrulanamadı · K-013 | Belirlenmedi | Belirlenmedi | Koşullu takip · +30: 02.12.2026. m. 13 kapsamında sonuç doğuran cevap yoksa +31: 03.12.2026, +60: 01.01.2027 · Cuma, yılbaşı tatili · E-114 | Belirlenmedi · Yalnız koşullu takipteki tatil riski · E-114 | K-012, K-013, H-104, E-106, E-114 |
+| 2 | 18.11.2026 · Test portalına ulaşma | Belirlenmedi · Portal niteliği E-109 | Belirlenmedi | Süre başlangıcı belirlenmedi · Cevap teslimi kayıtlı | Öğrenme doğrulanamadı · K-022 | Belirlenmedi | Belirlenmedi | Koşullu takip · +30: 18.12.2026. m. 13 kapsamında sonuç doğuran cevap yoksa +31: 19.12.2026, +60: 17.01.2027 · Pazar, hafta sonu · E-114 | Belirlenmedi · Yalnız koşullu takipteki tatil riski · E-114 | K-022, H-104, E-109, E-114 · Gerekçe eksikliği E-021’de ayrı |
+| 3 | 19.11.2026 · Test portalına ulaşma | Belirlenmedi · Portal niteliği E-109 | Belirlenmedi | Süre başlangıcı belirlenmedi · Gönderim kayıtlı | Teslim ve öğrenme doğrulanamadı · K-023 | Belirlenmedi | Belirlenmedi | Koşullu takip · +30: 19.12.2026 · Cumartesi, hafta sonu · E-114. m. 13 kapsamında sonuç doğuran cevap yoksa +31: 20.12.2026 · Tatil kuralına bağlı, +60: 18.01.2027 | Belirlenmedi · Yalnız koşullu takipteki tatil riski · E-114 | K-023, H-104, E-022, E-109, E-114 |
+| 4 | 18.11.2026 · Yazılı başvuruda tebliğ | 18.11.2026 · Usulüne uygun tebliğ · K-105 | 18.12.2026 | Süresinde cevap · 21.11.2026 teslim | 21.11.2026 · Teslim kaydı · K-105 | 21.11.2026 · Öğrenme | 21.12.2026 · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz | — | — | K-105, H-104 · Ret gerekçesi ve kapsamı E-105’te ayrı |
 
 ## Üçüncü kişi bildirimi ve işlem takibi
 
@@ -117,8 +117,8 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | E-110 · Aşama 7 | 6 | Üç faaliyet tek ve genel amaç altında açıklanmış | Faaliyet bazında amaç, veri ve hukuki sebep gösteren metin sürümü | KurguKulüp · Aşama 4 ve 7 · Her faaliyet eşleşen Aşama 4 kaydıyla karşılaştırılır. |
 | E-111 · Aşama 7 | 6 | Aktarım yalnız “üçüncü kişilere” şeklinde açıklanmış | Fiilî alıcıların kimliği, rolü ve aktarım amacı, eş kapsamlı Aşama 5 kaydı | KurguKulüp · Aşama 3, 5 ve 7 · Metin düzeltmesinden önce rol ve akış belirlenir. |
 | E-112 · Aşama 7 | 6 | Sözleşmenin ifası şartı varken üyelik kaydı için ayrıca açık rıza isteniyor | Faaliyet ve amaç bazında Aşama 4 kaydı ve rıza metninin kapsamı | KurguKulüp · Aşama 4 ve 7 · Aşama 4 kaydıyla çelişen rıza talebi ayrı izlenir. |
-| E-114 · Aşama 7 | 3 | Cevap süresinin son günü hafta sonuna rastlıyor, uygulanacak süre kuralı belirlenmedi | Süre kuralının hukuki dayanağı ve hukukçu kararı | Hukuk ekibi · Aşama 7 · Uzama veya iş günü hesabı kendiliğinden uygulanmaz. |
-| E-115 · Aşama 7 | 6 | Doğru Bilinen Yanlışlar – II yayınının resmî metninin okunması ve ilgili bölümlerin kaydı | Kurum yayınının arşiv kopyası, sayfa ve bölüm notu | Hukuk ekibi · Aşama 7 · Erişim sağlanınca H-106 güncellenir. |
+| E-114 · Aşama 7 | 2, 3 | Koşullu takipte son günler hafta sonuna veya yılbaşı tatiline rastlıyor. KVKK sürelerine uygulanabilir tatil kuralı açık. | Uygulanabilir birincil dayanak ve her etkilenen süre için gerekçeli hukukçu kararı | Hukuk ekibi · Aşama 7 · Takvim tarihleri korunur. Otomatik uzama uygulanmaz. H-104, [H-204](requests-and-deadlines-stage-7-draft.md#hukuki-kaynak-kaydı), [E-204](requests-and-deadlines-stage-7-draft.md#açık-kayıtlar-ve-sonraki-aşamaya-devir). |
+| E-115 · Aşama 7 · Kapandı | 6 | Kurumun yayımladığı PDF ve ilgili soru bölümleri doğrulandı. | Tamamlandı · Resmî PDF bağlantısı, künye ve soru numaraları H-106’da | Aşama 7 · Kaynak doğrulaması 30.11.2026’da tamamlandı. |
 
 ## Hukuki kaynak kaydı
 
@@ -129,7 +129,7 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | H-103 | [Başvuru Tebliği · Resmî Gazete bağlantısı](https://resmigazete.gov.tr/eskiler/2018/03/20180310-6.htm) · [Adıyaman Üniversitesi arşiv kopyası](https://static.adiyaman.edu.tr/files/73/tr/sayfalar/mevzuat/veri%20sorumlusuna%20ba%C5%9Fvuru%20usul%20ve%20esaslar%C4%B1%20hakk%C4%B1nda%20tebli%C4%9F_3359629.pdf) | m. 5–6 · Başvuru tarihi, cevap ve bildirim | RG 10.03.2018 · 30356 | 27.11.2026 · RG dizininde yayım doğrulandı, RG metni zaman aşımına uğradı, üniversite arşiv kopyası okundu. 30.11.2026 · RG nüshasına erişildi: 10 Mart 2018, Sayı 30356, Kişisel Verileri Koruma Kurumu. m. 5 kanal ve başvuru tarihi kuralları, m. 6 cevap fıkraları ve m. 8 yayımla yürürlük hükmü okundu. Sayfada değişiklik notu görülmedi, bu değişiklik yokluğunun kanıtı değildir. m. 5–6 incelemesi bu resmî nüsha üzerinden yapılır. Arşiv karşılaştırması E-107’de, işlem tarihi değişiklik kontrolü E-113’te açık. |
 | H-104 | [Kurulun 2019/9 sayılı kararı](https://www.kvkk.gov.tr/Icerik/5358/Kamuoyu-Duyurusu) | Cevap ve şikâyet süreleri | 24.01.2019 | 27.11.2026 · Kurum yayınının indekslenen metni. Somut tarihlerin kanıtı ayrıca kontrol edilir. |
 | H-105 | [Kurulun 2026/347 sayılı İlke Kararı duyurusu](https://www.kvkk.gov.tr/Icerik/8710/veri-sorumlulari-tarafindan-acik-riza-ve-aydinlatma-metinlerinin-ayri-ayri-duzenlenmesi-gerektigi-hakkinda-kisisel-verileri-koruma-kurulunun-18-02-2026-tarihli-ve-2026-347-sayili-ilke-kararina-iliskin-kamuoyu-duyurusu) | Aydınlatma ve rıza metinlerinin ayrı düzenlenmesi | 18.02.2026 karar · RG 24.03.2026 · 33203 | 27.11.2026 · Kurum duyurusunun indekslenen metni. Sentetik olay yayım tarihinden sonra. |
-| H-106 | Kurumun “6698 Sayılı Kişisel Verilerin Korunması Kanunu Hakkında Doğru Bilinen Yanlışlar – II” yayını · Kurum rehberi | Açık rıza ve diğer işleme şartları, genel aydınlatma metni, aktarım açıklaması, başvuru yöntemi ve eksik başvuru | Mart 2026 · Kurum yayını | 30.11.2026 · Kurum sitesindeki PDF bağlantıları sertifika doğrulama hatası verdi, metin okunamadı. İçerik 30.11.2026 tarihli hukuk incelemesine dayanıyor. Doğrulama E-115’te açık. |
+| H-106 | [Doğru Bilinen Yanlışlar – II · Kurumun PDF nüshası](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/d077b665-66b6-4615-975a-249f93e084ba.pdf) · Kurum rehberi | Soru 2–3: açık rıza ve diğer işleme şartları. Soru 23–26: genel metin, aydınlatma ispatı, açık rıza ayrımı ve alıcı bilgisi. Soru 42, 44–45: eksik başvuru, erişilebilir yöntem ve kayıtlı e-posta. | Mart 2026 · KVKK Yayınları No. 66 | 30.11.2026 · Kurumun PDF nüshasının taranabilir metninden künye ve soru bölümleri doğrulandı. E-115 kapandı. |
 
 [arsiv]: ../../stage-6/samples/backup-stage-6-draft.md
 [atolye]: ../../stage-6/samples/disposal-method-stage-6-draft.md

@@ -4,7 +4,7 @@ Rapor niteliği: Sentetik metodoloji taslağı
 
 Tarihi, senaryoyu ve hangi faaliyet, operasyon, ortam ve tarafların incelendiğini göster. Her devre ve her başvuruya ayrı numara ver. Aşama 7’de açılan `K/E/H` kimliklerini aynı inceleme paketindeki diğer Aşama 7 raporlarıyla çakışmayan bir aralıktan ver. Bir başvuru birden çok talep içeriyorsa aynı başvuru numarası altında talep kapsamına göre satır aç. Faaliyet bulgularını devir numarasına doğrudan veya ilgili başvuru numarası üzerinden bağla. Devralınan kimlikleri kaynak raporuyla birlikte yaz. `Bekletilir` kapsamı için hazırlık işini ve açık kaydı göster. Belgelenmiş hukukçu kararını ayrı kayda al.
 
-Başvurunun usul yönünden durumunu `Usulüne uygun`, `Eksik` veya `Doğrulanamadı` etiketiyle başlat. Talep bazındaki esasa ilişkin kararı `Kabul`, `Kısmi kabul`, `Ret`, `Kısmi ret` veya `Karar yok` etiketiyle başlat. Cevap durumunu `Süresinde cevap`, `Süre sonrası cevap`, `Cevap yok`, `Teslim kanıtı yok` veya `Süre devam ediyor` olarak yaz. Tarihleri `GG.AA.YYYY` biçiminde ver. Hesaplanan son gün hafta sonuna veya resmî tatile rastlıyorsa gün adını yaz ve uygulanacak kuralı açık kayda bağla.
+Başvurunun usul yönünden durumunu `Usulüne uygun`, `Eksik` veya `Doğrulanamadı` etiketiyle başlat. Talep bazındaki esasa ilişkin kararı `Kabul`, `Kısmi kabul`, `Ret`, `Kısmi ret` veya `Karar yok` etiketiyle başlat. Geçerli başvuru tarihi belirlenmişse cevap durumunu `Süresinde cevap`, `Süre sonrası cevap`, `Cevap yok`, `Teslim kanıtı yok` veya `Süre devam ediyor` olarak yaz. Uygulanabilir cevap son günü belirsizse ve bu belirsizlik cevabın durumunu etkiliyorsa durumu koşullu göster. Tarihleri `GG.AA.YYYY` biçiminde ver.
 
 ## Devir ve hazırlık
 
@@ -28,7 +28,7 @@ Başvurunun usul yönünden durumunu `Usulüne uygun`, `Eksik` veya `Doğrulanam
 
 ## İlgili kişi başvuruları
 
-| Başvuru no. | Devir no. | Hak ve talep kapsamı | Kanal, özgülenmiş yöntem ve Tebliğ m. 5/1 dayanağı | Zorunlu unsurlar ve ekler · m. 5/2–3 | Muhatap ve başvuru tarihi | Kimlik veya temsil kontrolü ve maskeleme | Kanıt ve açık kayıt |
+| Başvuru no. | Devir no. | Hak ve talep kapsamı | Kanal, özgülenmiş yöntem ve Tebliğ m. 5/1 dayanağı | Zorunlu unsurlar ve ekler · m. 5/2–3 | Muhatap ve ilk ulaşma veya tebliğ | Kimlik veya temsil kontrolü ve maskeleme | Kanıt ve açık kayıt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## Başvuru kararı, yanıt ve teslim
@@ -38,8 +38,12 @@ Başvurunun usul yönünden durumunu `Usulüne uygun`, `Eksik` veya `Doğrulanam
 
 ## Cevap ve şikâyet süreleri
 
-| Başvuru no. | Başvuru tarihi | Cevap süresinin son günü | Cevap durumu | Öğrenme tarihi ve kanıtı | Şikâyet yolunun açıldığı tarih | Şikâyet için son gün | Kanıt ve açık kayıt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+İlk ulaşma veya tebliği ve hukuken geçerli başvuru tarihini ayrı yaz. Eksiklik giderilmişse veya başvuru geçerli kabul edilmişse olayın tarihini, süreye esas tarihi ve gerekçesini bağla. Geçerli tarih belirlenene kadar m. 13 ve m. 14 tarihlerini `Belirlenmedi` olarak kaydet. İlk tarihe bağlı hesabı `Koşullu takip` sütununa, varsayımıyla yaz. Usul bildiriminin teslimini başvuru kararı tablosuna bağla.
+
+Takvim hesabında hafta sonlarını ve tatilleri say. Hafta sonu, resmî tatil, dinî bayram veya yarım güne rastlayan son günü gün adı, tatil türü ve varsa saatle işaretle. Cevap süresinin dolmasına bağlı şikâyet açılışı tatil kuralından etkileniyorsa `Koşullu` yaz. Tatilden etkilenen uygulanabilir tarihi ayrı alanda `Belirlenmedi` olarak izle ve belgelenmiş karar gelince ilgili süreyi, tarihi ve karar kaydını yaz.
+
+| Başvuru no. | İlk ulaşma veya tebliğ | Hukuken geçerli başvuru tarihi ve dayanağı | m. 13 cevap son günü · takvim hesabı | Cevap durumu | Öğrenme tarihi ve kanıtı | m. 14 şikâyet açılışı · takvim hesabı | m. 14 şikâyet son günü · takvim hesabı | İlk tarihe göre koşullu takip | Tatilden etkilenen uygulanabilir tarihler ve hukukçu kararı | Kanıt ve açık kayıt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 ## Saklama ve imha açıklamalarının karşılaştırılması
 

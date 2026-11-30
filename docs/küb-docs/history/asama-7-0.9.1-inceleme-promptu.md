@@ -2,7 +2,7 @@
 
 Merhaba,
 
-30 Kasım 2026 tarihli `0.9.0` revizyon raporunuzdaki sekiz zorunlu düzeltmeyi ve önerdiğiniz regresyon senaryolarını `turkish-kvkk` `0.9.1` önizlemesine işledik. Gerçek dosya kullanım sınırı değişmedi: olgusal hazırlık ve kanıt talebi üretilir, esaslı taslak sentetik incelemeyle sınırlı kalır. Düzeltmeleri değerlendirip metodoloji kapanışı için kararınızı kaydetmenizi rica ediyoruz. [`0.9.0` revizyon raporu](asama7-revizyon.md) · [İlk metodoloji raporu](history/asama7.md) · [Önceki inceleme paketleri](history/asama-7-revizyon-inceleme-promptu.md) · [Devir](../../skills/turkish-kvkk/references/stage-7-intake.md) · [Metodoloji](../../skills/turkish-kvkk/references/stage-7-notices-requests-contracts.md) · [Şablon](../../skills/turkish-kvkk/assets/stage-7-outputs.md)
+30 Kasım 2026 tarihli `0.9.0` revizyon raporunuzdaki sekiz zorunlu düzeltmeyi ve önerdiğiniz regresyon senaryolarını `turkish-kvkk` `0.9.1` önizlemesine işledik. Gerçek dosya kullanım sınırı değişmedi: olgusal hazırlık ve kanıt talebi üretilir, esaslı taslak sentetik incelemeyle sınırlı kalır. Düzeltmeleri değerlendirip metodoloji kapanışı için kararınızı kaydetmenizi rica ediyoruz. [`0.9.0` revizyon raporu](history/asama7-revizyon.md) · [İlk metodoloji raporu](history/asama7.md) · [Önceki inceleme paketleri](history/asama-7-revizyon-inceleme-promptu.md) · [Devir](../../skills/turkish-kvkk/references/stage-7-intake.md) · [Metodoloji](../../skills/turkish-kvkk/references/stage-7-notices-requests-contracts.md) · [Şablon](../../skills/turkish-kvkk/assets/stage-7-outputs.md)
 
 ## İnceleme konuları
 

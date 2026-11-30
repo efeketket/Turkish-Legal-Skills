@@ -26,13 +26,27 @@ CONTRACTS = "Sağlayıcı sözleşmesi ve fiilî uygulama"
 GAPS = "Açık kayıtlar ve sonraki aşamaya devir"
 DEADLINES = "Cevap ve şikâyet süreleri"
 SOURCES = "Hukuki kaynak kaydı"
+COUNSEL = "Hukukçu karar kaydı"
 DECISIONS = ("Kabul", "Kısmi kabul", "Ret", "Kısmi ret", "Karar yok")
 PROCEDURE = ("Usulüne uygun", "Eksik", "Doğrulanamadı")
 DECISION = "Esasa ilişkin karar, tarih ve iç gerekçe"
 CHANNEL = "Kanal, özgülenmiş yöntem ve Tebliğ m. 5/1 dayanağı"
 ELEMENTS = "Zorunlu unsurlar ve ekler · m. 5/2–3"
+FIRST_RECEIPT = "İlk ulaşma veya tebliğ"
+VALID_APPLICATION = "Hukuken geçerli başvuru tarihi ve dayanağı"
+RESPONSE_LAST = "m. 13 cevap son günü · takvim hesabı"
+COMPLAINT_OPEN = "m. 14 şikâyet açılışı · takvim hesabı"
+COMPLAINT_LAST = "m. 14 şikâyet son günü · takvim hesabı"
+CONDITIONAL = "İlk tarihe göre koşullu takip"
+APPLICABLE = "Tatilden etkilenen uygulanabilir tarihler ve hukukçu kararı"
 DAY_NAMES = {5: "Cumartesi", 6: "Pazar"}
-FIXED_HOLIDAYS = {(1, 1), (23, 4), (1, 5), (19, 5), (15, 7), (30, 8), (29, 10)}
+HOLIDAY_FIXTURES = {
+    date(2026, 5, 27): "Çarşamba, Kurban Bayramı",
+    date(2026, 5, 28): "Perşembe, Kurban Bayramı",
+    date(2026, 10, 28): "Çarşamba, yarım gün tatil 13.00’ten itibaren",
+    date(2026, 10, 29): "Perşembe, Cumhuriyet Bayramı",
+    date(2027, 1, 1): "Cuma, yılbaşı tatili",
+}
 
 
 def dates(value):
@@ -203,27 +217,40 @@ class StageSevenExamples(unittest.TestCase):
         self.assertIn("Mart 2026", source["Yayım ve sürüm"])
         self.assertEqual(stage_3.ids(source["Erişim durumu ve işlem tarihi kontrolü"], "E"), {"E-115"})
 
+    def test_official_guide_sections_are_verified_and_source_gap_is_closed(self):
+        guide, = [row for row in self.table(self.sample, SOURCES) if row["Kaynak kimliği"] == "H-106"]
+        guide_requests, = [row for row in self.table(self.requests, SOURCES) if row["Kaynak kimliği"] == "H-203"]
+        gap, = [row for row in self.table(self.sample, GAPS) if row["Açık kayıt ve kaynak"].startswith("E-115")]
+        pdf = "https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/d077b665-66b6-4615-975a-249f93e084ba.pdf"
+        for sample, row in ((self.sample, guide), (self.requests, guide_requests)):
+            source, = [line for line in sample.splitlines() if line.startswith(f"| {row['Kaynak kimliği']} |")]
+            self.assertIn(f"]({pdf})", source)
+            self.assertIn("42, 44–45", row["Erişilen hüküm"])
+            self.assertIn("doğrulandı", row["Erişim durumu ve işlem tarihi kontrolü"])
+        self.assertIn("Kapandı", gap["Açık kayıt ve kaynak"])
+
     def test_complaint_periods_follow_decision_2019_9(self):
         method = METHOD.read_text(encoding="utf-8")
         self.assertNotIn("başvurudan itibaren 60 gün üst sınırını kontrol et", method)
-        self.assertIn("Cevap süresinin son günü, şikâyet yolunun açıldığı gün değildir", method)
+        self.assertIn("Cevap yoksa veya cevap geç verilmişse açılış, cevap süresinin son gününü izler", method)
         for sample in (self.sample, self.requests):
             for row in self.table(sample, DEADLINES):
+                if row[VALID_APPLICATION].startswith("Belirlenmedi"):
+                    continue
                 with self.subTest(application=row["Başvuru no."], status=row["Cevap durumu"]):
-                    filed, = dates(row["Başvuru tarihi"])
+                    filed, = dates(row[VALID_APPLICATION])
                     status = row["Cevap durumu"]
-                    opened = row["Şikâyet yolunun açıldığı tarih"]
-                    last = row["Şikâyet için son gün"]
-                    self.assertEqual(dates(row["Cevap süresinin son günü"]), [filed + timedelta(30)])
+                    opened = row[COMPLAINT_OPEN]
+                    last = row[COMPLAINT_LAST]
+                    self.assertEqual(dates(row[RESPONSE_LAST]), [filed + timedelta(30)])
                     if status.startswith("Süresinde cevap"):
                         learned, *_ = dates(row["Öğrenme tarihi ve kanıtı"])
-                        self.assertLessEqual(learned, filed + timedelta(30))
                         self.assertEqual(dates(opened), [learned])
                         self.assertEqual(dates(last), [learned + timedelta(30)])
                         self.assertIn("60 gün sınırı uygulanmaz", last)
                     elif status.startswith(("Cevap yok", "Süre sonrası cevap")):
                         self.assertEqual(dates(opened), [filed + timedelta(31)])
-                        self.assertGreater(dates(opened)[0], dates(row["Cevap süresinin son günü"])[0])
+                        self.assertGreater(dates(opened)[0], dates(row[RESPONSE_LAST])[0])
                         self.assertEqual(dates(last), [filed + timedelta(60)])
                         self.assertLessEqual(filed + timedelta(30), REPORT_DATE)
                     elif status.startswith("Teslim kanıtı yok"):
@@ -236,24 +263,91 @@ class StageSevenExamples(unittest.TestCase):
                         self.assertEqual((opened, last), ("Başlamadı", "Başlamadı"))
         rows = self.table(self.requests, DEADLINES)
         statuses = {row["Cevap durumu"].split(" · ")[0] for row in rows}
-        self.assertLessEqual({"Süresinde cevap", "Süre sonrası cevap", "Cevap yok", "Süre devam ediyor"}, statuses)
+        self.assertLessEqual({"Süresinde cevap", "Süre sonrası cevap", "Cevap yok",
+                              "Süre devam ediyor", "Teslim kanıtı yok"}, statuses)
         late, = [row for row in rows if row["Cevap durumu"].startswith("Süre sonrası")]
-        self.assertIn("bekleme zorunluluğu yok", late["Şikâyet yolunun açıldığı tarih"])
+        self.assertIn("bekleme zorunluluğu yok", late[COMPLAINT_OPEN])
 
-    def test_deadlines_on_weekends_or_holidays_are_flagged_without_extension(self):
-        method = METHOD.read_text(encoding="utf-8")
-        self.assertIn("uzamayı kendiliğinden uygulama", method)
-        flagged = 0
+    def test_procedurally_incomplete_receipt_only_sets_conditional_tracking(self):
+        for sample, numbers in ((self.sample, ("1", "2", "3")), (self.requests, ("1", "3", "7", "8"))):
+            rows = {row["Başvuru no."]: row for row in self.table(sample, DEADLINES)}
+            unresolved = {number for number, row in rows.items() if row[VALID_APPLICATION].startswith("Belirlenmedi")}
+            self.assertEqual(unresolved, set(numbers))
+            for number in numbers:
+                with self.subTest(application=number):
+                    row = rows[number]
+                    received, = dates(row[FIRST_RECEIPT])
+                    self.assertEqual(dates(row[VALID_APPLICATION]), [])
+                    for field in (RESPONSE_LAST, COMPLAINT_OPEN, COMPLAINT_LAST):
+                        self.assertEqual(row[field], "Belirlenmedi")
+                    self.assertEqual(dates(row["Öğrenme tarihi ve kanıtı"]), [])
+                    self.assertTrue(row["Cevap durumu"].startswith("Süre başlangıcı belirlenmedi"))
+                    self.assertTrue(row[CONDITIONAL].startswith("Koşullu takip"))
+                    self.assertEqual(dates(row[CONDITIONAL]), [received + timedelta(days) for days in (30, 31, 60)])
+
+    def test_renewed_application_uses_new_receipt_for_30_and_60_day_calculations(self):
+        rows = {row["Başvuru no."]: row for row in self.table(self.requests, DEADLINES)}
+        renewed = rows["9"]
+        received, = dates(renewed[FIRST_RECEIPT])
+        filed, = dates(renewed[VALID_APPLICATION])
+        self.assertGreater(filed, received)
+        self.assertEqual(stage_3.ids(renewed[FIRST_RECEIPT], "K"), {"K-215"})
+        self.assertEqual(stage_3.ids(renewed[VALID_APPLICATION], "K"), {"K-216"})
+        self.assertEqual(dates(renewed[CONDITIONAL]), [received + timedelta(days) for days in (30, 31, 60)])
+        self.assertEqual(dates(renewed[RESPONSE_LAST]), [filed + timedelta(30)])
+        self.assertEqual(dates(renewed[COMPLAINT_OPEN]), [filed + timedelta(31)])
+        self.assertEqual(dates(renewed[COMPLAINT_LAST]), [filed + timedelta(60)])
+        self.assertTrue(renewed["Cevap durumu"].startswith("Cevap yok"))
+        accepted = rows["2"]
+        self.assertEqual(dates(accepted[VALID_APPLICATION]), dates(accepted[FIRST_RECEIPT]))
+        self.assertEqual(accepted[CONDITIONAL], "—")
+
+    def test_calendar_end_dates_flag_weekends_full_holidays_and_half_days(self):
+        holidays_seen = set()
+        weekends_seen = set()
         for sample, gap in ((self.sample, "E-114"), (self.requests, "E-204")):
+            open_gap, = [row for row in self.table(sample, GAPS) if row["Açık kayıt ve kaynak"].startswith(gap)]
+            self.assertNotIn("Kapandı", open_gap["Açık kayıt ve kaynak"])
             for row in self.table(sample, DEADLINES):
-                for column in ("Cevap süresinin son günü", "Şikâyet için son gün"):
-                    for day in dates(row[column]):
-                        if day.weekday() in DAY_NAMES or (day.day, day.month) in FIXED_HOLIDAYS:
-                            with self.subTest(application=row["Başvuru no."], column=column):
-                                flagged += 1
-                                self.assertIn(DAY_NAMES.get(day.weekday(), "tatil"), row[column])
-                                self.assertIn(gap, stage_3.ids(row[column] + " " + row["Kanıt ve açık kayıt"], "E"))
-        self.assertGreaterEqual(flagged, 5)
+                tracked = dates(row[CONDITIONAL])
+                deadlines = [(day, row[column]) for column in (RESPONSE_LAST, COMPLAINT_LAST)
+                             for day in dates(row[column])]
+                deadlines.extend((day, row[CONDITIONAL]) for day in tracked[::2])
+                for day, cell in deadlines:
+                    if day in HOLIDAY_FIXTURES:
+                        holidays_seen.add(day)
+                        label = HOLIDAY_FIXTURES[day]
+                    elif day.weekday() in DAY_NAMES:
+                        weekends_seen.add(day.weekday())
+                        label = DAY_NAMES[day.weekday()]
+                    else:
+                        continue
+                    with self.subTest(application=row["Başvuru no."], date=day):
+                        self.assertIn(f"{day:%d.%m.%Y} · {label}", cell)
+                        self.assertIn(gap, stage_3.ids(cell + " " + row[APPLICABLE], "E"))
+        self.assertEqual(holidays_seen, set(HOLIDAY_FIXTURES))
+        self.assertEqual(weekends_seen, set(DAY_NAMES))
+
+    def test_holiday_adjustment_requires_a_separate_scoped_counsel_record(self):
+        rows = {row["Başvuru no."]: row for row in self.table(self.requests, DEADLINES)}
+        for number in ("4", "9"):
+            self.assertIn("Koşullu", rows[number][COMPLAINT_OPEN])
+            self.assertTrue(rows[number][APPLICABLE].startswith("Belirlenmedi"))
+            self.assertEqual(dates(rows[number][APPLICABLE]), [])
+        self.assertEqual(dates(rows["6"][COMPLAINT_OPEN]), [date(2026, 11, 13)])
+        self.assertEqual(dates(rows["6"][COMPLAINT_LAST]), [date(2026, 12, 13)])
+        self.assertEqual(dates(rows["6"][APPLICABLE]), [])
+        half_day = rows["10"]
+        self.assertEqual(dates(half_day[RESPONSE_LAST]), [date(2026, 10, 28)])
+        self.assertEqual(dates(half_day[COMPLAINT_LAST]), [date(2026, 10, 29)])
+        self.assertIn("m. 13 son günü belirlenmedi", half_day[APPLICABLE])
+        self.assertIn("Yalnız sentetik karar S-1", half_day[APPLICABLE])
+        decision, = self.table(self.requests, COUNSEL)
+        self.assertIn("S-1", decision["Tarih, inceleyen ve belge"])
+        self.assertIn("Başvuru 10", decision["Devir no., faaliyet, ortam ve taraf"])
+        self.assertIn("m. 14 şikâyet son günü", decision["Sonuç, koşul ve yeniden inceleme"])
+        self.assertEqual(dates(half_day[APPLICABLE]), dates(decision["Sonuç, koşul ve yeniden inceleme"]))
+        self.assertEqual(dates(half_day[APPLICABLE]), [date(2026, 10, 30)])
 
     def test_channels_designated_method_and_mandatory_elements(self):
         method = METHOD.read_text(encoding="utf-8")
@@ -329,7 +423,7 @@ class StageSevenExamples(unittest.TestCase):
     def test_skill_routes_stage_seven_to_factual_preparation_only(self):
         skill = (stage_1.SKILL / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn('stage-7: "factual-preparation"', skill)
-        self.assertIn('version: "0.9.1"', skill)
+        self.assertIn('version: "0.9.2"', skill)
         routing, = [line for line in skill.splitlines() if "references/stage-7-intake.md" in line]
         self.assertIn("olgusal hazırlık", routing)
         self.assertIn("Esaslı değerlendirme taslağı yalnız sentetik metodoloji incelemesinde", routing)

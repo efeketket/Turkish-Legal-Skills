@@ -2,7 +2,7 @@
 
 Rapor niteliği: Sentetik metodoloji taslağı
 
-30 Kasım 2026 · `0.9.1` revizyonu · KurguRandevu başvuru kesiti. Sekiz sentetik başvuru özgülenmiş yöntem, erişim güçlüğü, zorunlu unsur, temsil, usul cevabı, cevap süresi ve kısmi cevap senaryolarını gösterir. Aşama 2 ve 3 kararları ile Aşama 4 kaydı senaryo varsayımıdır. Rapor tarihi süre durumunun değerlendirildiği gündür. Süreler başvuru tarihine gün sayısı eklenerek hesaplanır. Bu raporun yeni Aşama 7 kimlikleri `K-201`–`K-299`, `E-201`–`E-299` ve `H-201`–`H-299` aralığındadır.
+30 Kasım 2026 · `0.9.2` revizyonu · KurguRandevu başvuru kesiti. Sentetik başvurular özgülenmiş yöntemi, zorunlu unsurları, usul cevabını, yenilenen başvuruyu, tatil riskini ve kısmi cevabı gösterir. Aşama 2 ve 3 kararları ile Aşama 4 kaydı senaryo varsayımıdır. Rapor tarihi süre durumunun değerlendirildiği gündür. Son günler takvim günü eklenerek hesaplanır. Bu raporun yeni Aşama 7 kimlikleri `K-201`–`K-299`, `E-201`–`E-299` ve `H-201`–`H-299` aralığındadır.
 
 ## Devir ve hazırlık
 
@@ -28,12 +28,17 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | K-212 | Gerekçeli usul reddi ve posta teslim kaydı | 16.11.2026 | Sentetik yazılı cevap | İmza eksikliği nedeniyle gerekçeli usul reddi, eksikliğin giderilerek yeniden başvurulabileceği bilgisiyle teslim edildi. |
 | K-213 | KEP alım özeti | 27.11.2026 | Sentetik KEP kutusu | Bilgi talebinde tebligata esas adres yok. Ad, talep konusu ve KEP adresi var. |
 | K-214 | Eksiklik bildirimi ve KEP teslim kaydı | 28.11.2026 | Sentetik KEP cevabı | Adres eksikliğinin giderilmesi istendi. Teslim 28.11.2026. |
+| K-215 | İmzasız yazılı başvurunun tebliği ve usul bildirimi | 27.04.2026 | Sentetik evrak kaydı | İmzasız bilgi talebi tebliğ edildi. Yeniden başvuru yöntemi aynı gün yazılı bildirildi. |
+| K-216 | Yeni imzalı başvurunun tebliği ve cevap defteri | 28.04.2026 · 30.11.2026 kontrolü | Sentetik evrak kaydı | İmzalı ve tam başvuru tebliğ edildi, yeni ve geçerli başvuru olarak kabul edildi. Rapor tarihine kadar bu başvuruya cevap kaydı yok. |
+| K-217 | KEP alım özeti | 28.09.2026 | Sentetik KEP kutusu | Tam bilgi talebi usulüne uygun kanaldan ulaştı. |
+| K-218 | KEP cevabı ve öğrenme kaydı | 29.09.2026 | Sentetik KEP kutusu | Gerekçeli ret cevabı teslim edildi ve ilgili kişi aynı gün öğrendi. |
+| K-219 | KEP alımı ve çıkış kaydı | Alım 23.11.2026 · Gönderim 25.11.2026 | Sentetik KEP kutusu | Usulüne uygun bilgi talebi ve yazılı cevap gönderimi kayıtlı. Teslim ve öğrenme kanıtı bulunmuyor. |
 
 ## İlgili kişi başvuruları
 
-| Başvuru no. | Devir no. | Hak ve talep kapsamı | Kanal, özgülenmiş yöntem ve Tebliğ m. 5/1 dayanağı | Zorunlu unsurlar ve ekler · m. 5/2–3 | Muhatap ve başvuru tarihi | Kimlik veya temsil kontrolü ve maskeleme | Kanıt ve açık kayıt |
+| Başvuru no. | Devir no. | Hak ve talep kapsamı | Kanal, özgülenmiş yöntem ve Tebliğ m. 5/1 dayanağı | Zorunlu unsurlar ve ekler · m. 5/2–3 | Muhatap ve ilk ulaşma veya tebliğ | Kimlik veya temsil kontrolü ve maskeleme | Kanıt ve açık kayıt |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Kayıtlı olmayan e-posta · Özgülenmiş yöntem bildirilmiş ve erişilebilir · K-201, K-202 | Ad ve talep konusu var · K-202 | KurguRandevu · 24.11.2026 ulaşma · Kanal kabul edilmediği için koşullu | Kontrol yapılmadı · Kayıtlı kanaldan başvuru imkânı bildirildi | K-201, K-202, H-201, H-203, E-201 |
+| 1 | 1 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Kayıtlı olmayan e-posta · Özgülenmiş yöntem metinde bildirilmiş ve erişilebilir · K-201, K-202 | Ad ve talep konusu var · K-202 | KurguRandevu · 24.11.2026 ulaşma | Kontrol yapılmadı · Kayıtlı kanaldan başvuru imkânı bildirildi | K-201, K-202, H-201, H-203, E-201 |
 | 2 | 1 | m. 11/1-e · Randevu kaydının silinmesi | Kayıtlı olmayan e-posta · Hesap kapatıldığı için özgülenmiş yönteme erişim yok · Alternatif yöntem kabul edildi · K-201, K-204 | Ad, adres ve talep konusu var · K-204 | KurguRandevu · 25.11.2026 ulaşma | Kapatılan hesaptaki ad ve telefonun maskelenmiş eşleşmesi · Kimlik belgesi kopyası istenmedi · K-204 | K-201, K-204, H-201, H-203, E-202 |
 | 3 | 1 | m. 11/1-b · Temsil edilen kişinin randevu kaydına ilişkin bilgi | KEP · m. 5/1 · K-205 | Temsil yetkisi belgesi yok · K-205 | KurguRandevu · 26.11.2026 ulaşma | Temsil yetkisi doğrulanamadı · Kimlik belgesi kopyası istenmedi | K-205, K-206, H-201, E-203 |
 | 4 | 1 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Yazılı · m. 5/1 · K-207 | İmza, adres ve talep konusu var · K-207 | KurguRandevu · Tebliğ 01.10.2026 | Maskelenmiş imza ve adres eşleşmesi · K-207 | K-207, H-201 |
@@ -43,6 +48,9 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | 6 | 1 | m. 11/1-e · Etkin randevu kaydının silinmesi | Kayıtlı e-posta · m. 5/1 · Adres önceden bildirilmiş ve sistemde kayıtlı · K-209 | Ad, adres ve talep konusu var · K-209 | KurguRandevu · 03.11.2026 ulaşma | Kayıtlı adresle maskelenmiş eşleşme · Ek kimlik verisi istenmedi · K-209 | K-209, H-201 |
 | 7 | 1 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Yazılı · m. 5/1 · K-211 | İmza yok · Ad, adres ve talep konusu var · K-211 | KurguRandevu · Tebliğ 09.11.2026 | İmza bulunmadığı için başvuru sahibiyle bağlantı kurulamadı · K-211 | K-211, K-212, H-201 |
 | 8 | 1 | m. 11/1-b · Randevu kaydına ilişkin bilgi | KEP · m. 5/1 · K-213 | Tebligata esas adres yok · Ad ve talep konusu var · K-213 | KurguRandevu · 27.11.2026 ulaşma | KEP adresiyle maskelenmiş eşleşme · K-213 | K-213, K-214, H-201 |
+| 9 | 1 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Yazılı · m. 5/1 · K-215, K-216 | İlk talep imzasız. Yeni başvuru imzalı ve tam. | KurguRandevu · İlk tebliğ 27.04.2026 | Yeni imzalı kayıtta maskelenmiş doğrulama · K-216 | K-215, K-216, H-201 |
+| 10 | 1 | m. 11/1-b · Randevu kaydına ilişkin bilgi | KEP · m. 5/1 · K-217 | Ad, adres ve talep konusu var. | KurguRandevu · 28.09.2026 ulaşma | KEP adresiyle maskelenmiş eşleşme · K-217 | K-217, H-201 |
+| 11 | 1 | m. 11/1-b · Randevu kaydına ilişkin bilgi | KEP · m. 5/1 · K-219 | Ad, adres ve talep konusu var. | KurguRandevu · 23.11.2026 ulaşma | KEP adresiyle maskelenmiş eşleşme · K-219 | K-219, H-201, E-206 |
 
 ## Başvuru kararı, yanıt ve teslim
 
@@ -58,28 +66,36 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | 6 | m. 11/1-e · Etkin randevu kaydının silinmesi | Usulüne uygun · K-209 | — · Gerekmedi | Ret · 12.11.2026 · Gelecek randevunun ifası için gerekli · Aşama 4 kaydı senaryo varsayımı | — · Tek kayıt | Randevu tarihine kadar kaydın gerekli olduğu ve sonrasında yeniden başvurulabileceği açıklandı. | Yöntem seçimi yapılmadı · Ret | 13.11.2026 e-posta cevabı | 13.11.2026 okundu kaydı · K-210 | Doğrulandı · K-209, K-210, H-202 |
 | 7 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Eksik · Yazılı başvuruda imza yok | Gerekçeli usul reddi · Eksiklik giderilerek yeniden başvuru bilgisi · 16.11.2026 teslim · K-212 | Karar yok · Esasa girilmedi | — | Usul gerekçesi açıklandı. | — · Bilgi başvurusu | 16.11.2026 yazılı usul reddi | 16.11.2026 teslim · K-212 | Doğrulandı · K-211, K-212, H-201 |
 | 8 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Eksik · Tebligata esas adres yok | Eksiklik bildirimi · Adres istendi · 28.11.2026 teslim · K-214 | Karar yok · Eksiklik bekleniyor | — | — | — · Bilgi başvurusu | 28.11.2026 eksiklik bildirimi | 28.11.2026 teslim · K-214 | Doğrulandı · K-213, K-214, H-201 |
+| 9 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Usulüne uygun · Yeni imzalı başvuru · K-216 | İlk başvurunun imza eksikliği gerekçesiyle usul reddi · 27.04.2026 teslim · K-215 | Karar yok · Yeni başvuru cevaplanmadı | — | — | — · Bilgi başvurusu | Yeni başvuruya yanıt yok | — | Doğrulandı · K-215, K-216 |
+| 10 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Usulüne uygun · K-217 | — · Gerekmedi | Ret · 29.09.2026 · Fiziksel kayda erişim talebinin kişiyle bağlantısı bulunmadığı senaryosu | — | Aranan kayıtla başvuru sahibi arasında bağlantı kurulamadığı bildirildi. | — · Bilgi başvurusu | 29.09.2026 KEP cevabı | 29.09.2026 öğrenme · K-218 | Doğrulandı · K-217, K-218 |
+| 11 | m. 11/1-b · Randevu kaydına ilişkin bilgi | Usulüne uygun · K-219 | — · Gerekmedi | Kabul · 25.11.2026 | — | — | — · Bilgi başvurusu | 25.11.2026 KEP cevabı | Teslim ve öğrenme kanıtı açık · K-219 | Kısmen doğrulandı · E-206 |
 
 ## Cevap ve şikâyet süreleri
 
-| Başvuru no. | Başvuru tarihi | Cevap süresinin son günü | Cevap durumu | Öğrenme tarihi ve kanıtı | Şikâyet yolunun açıldığı tarih | Şikâyet için son gün | Kanıt ve açık kayıt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 24.11.2026 · Kanal kabul edilmedi | 24.12.2026 · Koşullu | Süresinde cevap · Usul cevabı 25.11.2026 teslim | 25.11.2026 · Teslim kaydı · K-203 | 25.11.2026 · Öğrenme · Koşullu | 25.12.2026 · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz · Koşullu | K-203, H-202, E-201 |
-| 2 | 25.11.2026 | 25.12.2026 | Süre devam ediyor | — | Başlamadı | Başlamadı | K-204, H-202, E-202 |
-| 3 | 26.11.2026 | 26.12.2026 · Cumartesi · Tatil kuralı E-204 | Süre devam ediyor · Eksiklik bildirimi esasa ilişkin cevap değildir | — | Başlamadı | Başlamadı | K-205, K-206, H-202, E-203, E-204 |
-| 4 | 01.10.2026 · Yazılı başvuruda tebliğ | 31.10.2026 · Cumartesi · Tatil kuralı E-204 | Cevap yok | — | 01.11.2026 · Pazar · Cevap süresinin son gününü izleyen gün · Uzama hâlinde değişir · E-204 | 30.11.2026 · Başvurudan 60 gün | K-207, H-202, E-204 |
-| 5 | 05.10.2026 | 04.11.2026 | Süre sonrası cevap · 12.11.2026 teslim | 12.11.2026 · K-208 · Süre hesabını değiştirmez | 05.11.2026 · Cevap süresinin son gününü izleyen gün · Geç cevabı bekleme zorunluluğu yok | 04.12.2026 · Başvurudan 60 gün | K-208, H-202 |
-| 6 | 03.11.2026 | 03.12.2026 | Süresinde cevap · 13.11.2026 teslim | 13.11.2026 · Okundu kaydı · K-210 | 13.11.2026 · Öğrenme | 13.12.2026 · Pazar · Tatil kuralı E-204 · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz | K-210, H-202, E-204 |
-| 7 | 09.11.2026 · Yazılı başvuruda tebliğ | 09.12.2026 | Süresinde cevap · Usul reddi 16.11.2026 teslim | 16.11.2026 · Teslim kaydı · K-212 | 16.11.2026 · Öğrenme | 16.12.2026 · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz | K-212, H-202 |
-| 8 | 27.11.2026 | 27.12.2026 · Pazar · Tatil kuralı E-204 | Süre devam ediyor · Eksiklik bildirimi esasa ilişkin cevap değildir | — | Başlamadı | Başlamadı | K-213, K-214, H-202, E-204 |
+| Başvuru no. | İlk ulaşma veya tebliğ | Hukuken geçerli başvuru tarihi ve dayanağı | m. 13 cevap son günü · takvim hesabı | Cevap durumu | Öğrenme tarihi ve kanıtı | m. 14 şikâyet açılışı · takvim hesabı | m. 14 şikâyet son günü · takvim hesabı | İlk tarihe göre koşullu takip | Tatilden etkilenen uygulanabilir tarihler ve hukukçu kararı | Kanıt ve açık kayıt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 24.11.2026 · E-posta alımı | Belirlenmedi · Kanal kabul edilmedi · E-201 | Belirlenmedi | Süre başlangıcı belirlenmedi · Usul cevabı K-203 | — | Belirlenmedi | Belirlenmedi | Koşullu takip · +30: 24.12.2026. m. 13 kapsamında sonuç doğuran cevap yoksa +31: 25.12.2026, +60: 23.01.2027 · Cumartesi, hafta sonu · E-204 | Belirlenmedi · Yalnız koşullu takipteki tatil riski · E-204 | K-202, K-203, H-202, E-201, E-204 |
+| 2 | 25.11.2026 · E-posta alımı | 25.11.2026 · Erişim engeli nedeniyle ilk başvuru geçerli kabul edildi · K-204 · Sentetik kabul | 25.12.2026 | Süre devam ediyor | — | Başlamadı | Başlamadı | — | — | K-204, H-202, E-202 |
+| 3 | 26.11.2026 · KEP alımı | Belirlenmedi · Temsil yetkisi E-203 | Belirlenmedi | Süre başlangıcı belirlenmedi · Eksiklik bildirimi K-206 | — | Belirlenmedi | Belirlenmedi | Koşullu takip · +30: 26.12.2026 · Cumartesi, hafta sonu · E-204. m. 13 kapsamında sonuç doğuran cevap yoksa +31: 27.12.2026 · Tatil kuralına bağlı, +60: 25.01.2027 | Belirlenmedi · Yalnız koşullu takipteki tatil riski · E-204 | K-205, K-206, H-202, E-203, E-204 |
+| 4 | 01.10.2026 · Yazılı başvuruda tebliğ | 01.10.2026 · Usulüne uygun tebliğ · K-207 | 31.10.2026 · Cumartesi, hafta sonu · E-204 | Cevap yok | — | 01.11.2026 · Koşullu · Cevap son gününün tatil kuralına bağlı · E-204 | 30.11.2026 · Başvurudan 60 gün | — | Belirlenmedi · m. 13 son günü ve m. 14 açılışı · E-204 | K-207, H-202, E-204 |
+| 5 | 05.10.2026 · KEP alımı | 05.10.2026 · Usulüne uygun KEP başvurusu · K-208 | 04.11.2026 | Süre sonrası cevap · 12.11.2026 teslim | 12.11.2026 · K-208 | 05.11.2026 · Cevap son gününü izleyen gün · Geç cevabı bekleme zorunluluğu yok | 04.12.2026 · Başvurudan 60 gün | — | — | K-208, H-202 |
+| 6 | 03.11.2026 · E-posta alımı | 03.11.2026 · Usulüne uygun kayıtlı e-posta başvurusu · K-209 | 03.12.2026 | Süresinde cevap · 13.11.2026 teslim | 13.11.2026 · Okundu kaydı · K-210 | 13.11.2026 · Öğrenme | 13.12.2026 · Pazar, hafta sonu · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz · E-204 | — | Belirlenmedi · m. 14 son günü · E-204 | K-209, K-210, H-202, E-204 |
+| 7 | 09.11.2026 · Yazılı başvuruda tebliğ | Belirlenmedi · İmza eksikliği E-205 | Belirlenmedi | Süre başlangıcı belirlenmedi · Usul reddi K-212 | — | Belirlenmedi | Belirlenmedi | Koşullu takip · +30: 09.12.2026. m. 13 kapsamında sonuç doğuran cevap yoksa +31: 10.12.2026, +60: 08.01.2027 | — | K-211, K-212, H-202, E-205 |
+| 8 | 27.11.2026 · KEP alımı | Belirlenmedi · Adres eksikliği E-205 | Belirlenmedi | Süre başlangıcı belirlenmedi · Eksiklik bildirimi K-214 | — | Belirlenmedi | Belirlenmedi | Koşullu takip · +30: 27.12.2026 · Pazar, hafta sonu · E-204. m. 13 kapsamında sonuç doğuran cevap yoksa +31: 28.12.2026 · Tatil kuralına bağlı, +60: 26.01.2027 | Belirlenmedi · Yalnız koşullu takipteki tatil riski · E-204 | K-213, K-214, H-202, E-204, E-205 |
+| 9 | 27.04.2026 · İlk yazılı tebliğ · K-215 | 28.04.2026 · İmzalı ve tam yeni başvuru bu tarihte tebliğ edildi ve geçerli kabul edildi · K-216 | 28.05.2026 · Perşembe, Kurban Bayramı · E-204 | Cevap yok · Yeni başvuruya cevap kaydı yok | — | 29.05.2026 · Koşullu · Cevap son gününün tatil kuralına bağlı · E-204 | 27.06.2026 · Cumartesi, hafta sonu · Geçerli başvurudan 60 gün · E-204 | Geçmiş koşullu takip · +30: 27.05.2026 · Çarşamba, Kurban Bayramı · E-204. m. 13 kapsamında sonuç doğuran cevap yoksa +31: 28.05.2026 · Tatil kuralına bağlı, +60: 26.06.2026 | Belirlenmedi · m. 13 son günü, m. 14 açılışı ve son günü · E-204 | K-215, K-216, H-201, H-202, H-204, E-204 |
+| 10 | 28.09.2026 · KEP alımı | 28.09.2026 · Usulüne uygun KEP başvurusu · K-217 | 28.10.2026 · Çarşamba, yarım gün tatil 13.00’ten itibaren · E-204 | Süresinde cevap · 29.09.2026 teslim | 29.09.2026 · Öğrenme kaydı · K-218 | 29.09.2026 · Öğrenme | 29.10.2026 · Perşembe, Cumhuriyet Bayramı · Öğrenmeden itibaren 30 gün · Başvurudan 60 gün sınırı uygulanmaz · E-204 | — | m. 13 son günü belirlenmedi · E-204. m. 14 son günü 30.10.2026 · Yalnız sentetik karar S-1 | K-217, K-218, H-202, H-204, E-204 |
+| 11 | 23.11.2026 · KEP alımı | 23.11.2026 · Usulüne uygun KEP başvurusu · K-219 | 23.12.2026 | Teslim kanıtı yok · Gönderim kayıtlı | Doğrulanamadı · K-219 | Öğrenmeye bağlı süre başlatılmadı | Teslim ve öğrenme doğrulanınca değerlendirilir | — | — | K-219, H-202, E-206 |
 
 ## Açık kayıtlar ve sonraki aşamaya devir
 
 | Açık kayıt ve kaynak | Devir no. | Eksik olgu veya değerlendirme | İstenecek maskelenmiş kanıt | Sorumlu taraf, hedef aşama ve devam koşulu |
 | --- | --- | --- | --- | --- |
-| E-201 · Aşama 7 | 1 | Özgülenmiş yöntemin bu kişiye bildirildiği ve kişinin başvuruyu bu yolla yenilediği | Aydınlatma metninin kişiye sunum kaydı ve yeni başvuru kaydı | KurguRandevu · Aşama 7 · Yeni başvuru gelirse süreler onun tarihinden hesaplanır. |
+| E-201 · Aşama 7 | 1 | Özgülenmiş yöntemin bu kişiye bildirildiği ve kişinin başvuruyu bu yolla yenileyip yenilemediği | Aydınlatma metninin kişiye sunum kaydı ve varsa yeni başvuru kaydı | KurguRandevu · Aşama 7 · Kabul edilen başlangıç tarihi dayanağıyla kaydedilir. |
 | E-202 · Aşama 7 | 1 | Erişim güçlüğü nedeniyle alternatif yöntemin kabulü | Hesap kapatma kaydı, kabul gerekçesi ve hukukçu değerlendirmesi | KurguRandevu ve hukuk ekibi · Aşama 7 · Kabul gerekçesi belgelenir. |
 | E-203 · Aşama 7 | 1 | Temsil yetkisi | Maskelenmiş vekâletname veya yetki belgesi | Başvuru sahibi ve KurguRandevu · Aşama 7 · Yetki doğrulanmadan esasa ilişkin karar verilmez. |
-| E-204 · Aşama 7 | 1 | Son günün hafta sonuna rastladığı sürelerde uygulanacak kural | Süre kuralının hukuki dayanağı ve hukukçu kararı | Hukuk ekibi · Aşama 7 · Uzama veya iş günü hesabı kendiliğinden uygulanmaz. |
+| E-204 · Aşama 7 | 1 | Hafta sonu, dinî bayram, sabit tatil ve yarım gün için m. 13 ve m. 14’e uygulanabilir süre kuralı açık. | Uygulanabilir birincil dayanak ve her etkilenen süre için gerekçeli hukukçu kararı · H-202, H-204 | Hukuk ekibi · Aşama 7 · Takvim tarihleri korunur. Otomatik uzama uygulanmaz. S-1 yalnız örnek kayıt. |
+| E-205 · Aşama 7 | 1 | Başvuru 7’de imza, başvuru 8’de adres eksikliği ve geçerli başlangıç tarihi | Yeni imzalı başvuru tebliği veya adres tamamlama kaydı ve kabul dayanağı | KurguRandevu · Aşama 7 · Geçerli başlangıç dayanağıyla belirlenene kadar ilk tarihe göre koşullu takip. |
+| E-206 · Aşama 7 | 1 | Başvuru 11’e ait cevabın teslimi ve öğrenme tarihi | Maskelenmiş KEP teslim ve öğrenme kaydı | KurguRandevu · Aşama 7 · Öğrenmeye bağlı hesap için kanıt beklenir. |
 
 ## Hukuki kaynak kaydı
 
@@ -87,4 +103,11 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | --- | --- | --- | --- | --- |
 | H-201 | [Başvuru Tebliği · Resmî Gazete](https://resmigazete.gov.tr/eskiler/2018/03/20180310-6.htm) | m. 5 kanal, zorunlu unsurlar ve başvuru tarihi, m. 6 cevap | RG 10.03.2018 · 30356 | 30.11.2026 · RG nüshası okundu. m. 5–6 incelemesi bu nüsha üzerinden yapılır. Arşiv karşılaştırması ve işlem tarihi değişiklik kontrolü [ana örnekte](notices-and-requests-stage-7-draft.md#açık-kayıtlar-ve-sonraki-aşamaya-devir) E-107 ve E-113 altında açık. |
 | H-202 | [Kurulun 2019/9 sayılı kararı](https://www.kvkk.gov.tr/Icerik/5358/Kamuoyu-Duyurusu) · [6698 sayılı Kanun](https://ceyhansolsahil.gov.tr/wp-content/uploads/2025/08/1.5.6698.pdf) | m. 13–14 · Cevap ve şikâyet süreleri | 24.01.2019 · RG 07.04.2016 · 29677 | 30.11.2026 · Kurum yayınının indekslenen metni. Sentetik tarihler senaryo varsayımıdır. |
-| H-203 | Kurumun “Doğru Bilinen Yanlışlar – II” yayını · Kurum rehberi | Özgülenmiş başvuru yöntemine erişim ve eksik başvurunun cevaplanması | Mart 2026 · Kurum yayını | 30.11.2026 · Metin okunamadı. İçerik hukuk incelemesine dayanıyor. Doğrulama ana örnekte E-115 altında açık. |
+| H-203 | [Doğru Bilinen Yanlışlar – II · Kurumun PDF nüshası](https://www.kvkk.gov.tr/SharedFolderServer/CMSFiles/d077b665-66b6-4615-975a-249f93e084ba.pdf) · Kurum rehberi | Soru 42, 44–45 · Eksik başvuruya usul cevabı, özgülenmiş yönteme erişim ve kayıtlı e-posta | Mart 2026 · KVKK Yayınları No. 66 | 30.11.2026 · Kurumun PDF metninden doğrulandı. Ayrıntı [H-106 ve E-115](notices-and-requests-stage-7-draft.md#hukuki-kaynak-kaydı). |
+| H-204 | [2429 sayılı Kanun](https://mevzuat.adalet.gov.tr/mevzuat/104952) · [Diyanet 2026 takvimi](https://vakithesaplama.diyanet.gov.tr/dinigunler.php?yil=2026) · [İYUK](https://mevzuat.adalet.gov.tr/mevzuat/103161?query=2577) · [HMK](https://mevzuat.adalet.gov.tr/mevzuat/103103) | 2429 m. 1–2 · Yarım gün ve bayram. Diyanet · 27–30 Mayıs Kurban Bayramı. İYUK m. 8 ve HMK m. 93 · İlgili usul sürelerinde tatil ve uzama. | 2429, 2577 ve 6100 sayılı kanunlar · 2026 dinî günler listesi | 30.11.2026 · Tatil takvimi ve usul hükümleri okundu. KVKK m. 13 ve m. 14’e uygulanabilir uzama kuralı E-204 altında hukukçu kararına bağlı. |
+
+## Hukukçu karar kaydı
+
+| Tarih, inceleyen ve belge | Devir no., faaliyet, ortam ve taraf | Sonuç, koşul ve yeniden inceleme | Dayanak kayıt ve belge sürümleri |
+| --- | --- | --- | --- |
+| 30.11.2026 · Kurgusal inceleyen · S-1 sentetik karar girdisi | Devir 1 · Başvuru 10 · KurguRandevu KEP | Test varsayımı olarak m. 14 şikâyet son günü 30.10.2026 kabul edildi. Kapsam yalnız bu sentetik satır ve bu süredir. | Hesaplanan tarih 29.10.2026 · K-217, K-218, H-204 · E-204 için gerçek hukukçu kararı bekleniyor. |
