@@ -4,19 +4,21 @@ description: >-
   Business discovery and processing activity inventory for Türkiye's personal
   data protection law (KVKK), including audit preparation, data flows,
   activity-level role assessment, draft processing-condition assessment,
-  transfer intake and factual retention, disposal and data-security review in
-  software, SaaS or manual operations. Select only when
+  transfer intake, factual retention, disposal and data-security review and
+  factual preparation for privacy notices, data subject requests and provider
+  contracts in software, SaaS or manual operations. Select only when
   the request or project evidence establishes a Turkish
   personal data review. Clarify the scope first if the jurisdiction is unclear.
   In a multi-jurisdiction review, this covers the KVKK part. Talep veya projeye
   ilişkin girdiler Türkiye'de kişisel veri incelemesine işaret ettiğinde kullan.
 license: MIT
 metadata:
-  version: "0.8.2"
+  version: "0.9.0"
   stage-3: "methodology-approved"
   stage-4: "methodology-approved"
   stage-5: "intake-approved"
   stage-6: "intake-approved"
+  stage-7: "factual-preparation"
 ---
 
 # Turkish KVKK
@@ -36,5 +38,6 @@ metadata:
 - **İşleme şartları veya Aşama 4.** [Aşama 4 devir ve hazırlık yönergesiyle](references/stage-4-intake.md) güncel Aşama 2 envanterini ve Aşama 2 ile Aşama 3'ün eşleşen devir kararlarını kontrol et. Her kapsam için devir ve hazırlık notu üret. Gerçek ve sentetik dosyalarda yalnızca `Devredilebilir` kapsamlar için [hukukçu onaylı işleme şartı metodolojisini](references/stage-4-processing-conditions.md) ve [çıktı şablonunu](assets/stage-4-outputs.md) kullanarak hukukçu incelemesine sunulacak aday taslağını hazırla. Nihai tercihi yalnızca belgelenmiş hukukçu kararından aktar.
 - **Kişisel veri aktarımı veya Aşama 5.** [Devir yönergesiyle](references/stage-5-intake.md) güncel Aşama 2 faaliyetini, Aşama 5 hedefi için eşleşen Aşama 2 ve Aşama 3 kararlarını ve aynı aktarımı kapsayan Aşama 4 kaydını değerlendir. [Aşama 5 şablonuyla](assets/stage-5-outputs.md) devir ve hazırlık notu üret. Aktarım değerlendirmesi isteniyorsa [aday taslağı koşulları](references/stage-5-intake.md#aday-taslağı-koşulları) sağlanan akışlar için [aktarım metodolojisiyle](references/stage-5-transfers.md) hukukçuya sunulacak aday taslağını ekle. Nihai tercih için belgelenmiş hukukçu kararını kullan.
 - **Saklama, imha, veri güvenliği veya Aşama 6.** [Devir yönergesiyle](references/stage-6-intake.md) güncel faaliyeti, Aşama 6 hedefini, Aşama 2–3 kapsamlarını ve ilgili Aşama 4–5 bağlantılarını kontrol et. [Metodolojiyi](references/stage-6-retention-security.md) ve [çıktı şablonunu](assets/stage-6-outputs.md) kullan. `0.8.1` kapanışında kabul edilen gerçek dosya kapsamıyla devir, olgusal hazırlık ve kanıt talebi üret. Veri sorumlusunun belgelenmiş imha yöntemi ve gerekçesini olgu olarak aktar. Esaslı değerlendirme taslağı yalnız sentetik metodoloji incelemesinde kullanılır. Belgelenmiş hukukçu kararını kapsamı ve sürümüyle aktar.
+- **Aydınlatma, ilgili kişi başvuruları, sağlayıcı sözleşmeleri veya Aşama 7.** [Devir yönergesiyle](references/stage-7-intake.md) güncel faaliyeti ve Aşama 7 hedefi için eşleşen Aşama 2–3 kararlarını kontrol et. Devralınan açıkları kaynak rapor, tarih, sürüm ve ortamıyla taşı. [Metodolojiyi](references/stage-7-notices-requests-contracts.md) ve [çıktı şablonunu](assets/stage-7-outputs.md) kullan. Gerçek dosyada yalnız önceki aşamaların izin verdiği kapsamda devir, olgusal hazırlık ve kanıt talebi üret. Hesaplanan cevap ve şikâyet sürelerini olgu ve koşuluyla göster. Esaslı değerlendirme taslağı yalnız sentetik metodoloji incelemesinde kullanılır. Belgelenmiş hukukçu kararını kapsamı ve sürümüyle aktar.
 
 Birden fazla aşama raporunu aynı yanıtta veriyorsan her birini kendi birinci düzey Markdown başlığıyla başlat. Raporları teslim etmeden önce her rapordaki kayıt bağlantılarını çözümle. Her geçiş ölçütünün gerekçe hücresine en az bir dayanak kimliği yaz. Şablonda genel geçiş sonucu ve aktarım notu varsa ikisini ilgili madde işaretleriyle ver. Aktarım notuna ilgili açık kayıtların tam kimliklerini yaz.

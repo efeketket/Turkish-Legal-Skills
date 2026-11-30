@@ -2,7 +2,7 @@
 
 Rapor niteliği: Sentetik metodoloji taslağı
 
-27 Kasım 2026 · KurguZiyaret devir denemesi. 22 Kasım pilot envanter revizyonunda güncel faaliyetler için Aşama 7 hedef kararı bulunmuyor. Aşama 3 kendi hazırlık koşullarını gösteriyor. [Aşama 2 envanteri](../../stage-2/samples/manual-and-incomplete-stage-2.md)
+27 Kasım 2026 · KurguZiyaret devir denemesi. 22 Kasım pilot envanter revizyonunda güncel faaliyetler için Aşama 7 hedef kararı bulunmuyor. Aşama 3 kendi hazırlık koşullarını gösteriyor. Bu raporun yeni Aşama 7 kimlikleri `E-301`–`E-399` aralığındadır. [Aşama 2 envanteri](../../stage-2/samples/manual-and-incomplete-stage-2.md)
 
 ## Devir ve hazırlık
 
@@ -36,7 +36,7 @@ Rapor niteliği: Sentetik metodoloji taslağı
 
 | Açık kayıt ve kaynak | Devir no. | Eksik olgu veya değerlendirme | İstenecek maskelenmiş kanıt | Sorumlu taraf, hedef aşama ve devam koşulu |
 | --- | --- | --- | --- | --- |
-| E-101 · Aşama 7 | 1, 2, 3, 4, 5, 6 | Aşama 7 hedefi için eşleşen esaslı devir | Güncel envanter ve rol raporunda faaliyet, kapsam, taraf ve hedef kararı | İnceleme ekibi · Aşama 2 ve 3 · Kaynak açıklıklarıyla birlikte devir yeniden değerlendirilir. |
+| E-301 · Aşama 7 | 1, 2, 3, 4, 5, 6 | Aşama 7 hedefi için eşleşen esaslı devir | Güncel envanter ve rol raporunda faaliyet, kapsam, taraf ve hedef kararı | İnceleme ekibi · Aşama 2 ve 3 · Kaynak açıklıklarıyla birlikte devir yeniden değerlendirilir. |
 
 `A-003` tarihsel revizyon bağında kalıyor. Bağımsız metrik kullanımı `K-031/E-013` ile Aşama 2’ye yönlendiriliyor. [Aşama 3](../../stage-3/samples/phase-1.5-to-stage-3.md)
 

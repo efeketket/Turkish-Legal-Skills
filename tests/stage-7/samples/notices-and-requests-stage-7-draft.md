@@ -2,7 +2,7 @@
 
 Rapor niteliği: Sentetik metodoloji taslağı
 
-27 Kasım 2026 · Dört ayrı sentetik dosyadan karşılaştırma örnekleri. `Devredilebilir` kapsamlar için Aşama 2 ve 3 kararları senaryo varsayımıdır. K-101–K-106 bu kesitin kurgusal girdileridir. Önceki kayıtlar bağlantılı Aşama 6 örneklerinden gelir. Kaynak raporlardaki diğer kapsam ve açıklar kendi kayıtlarında izlenir.
+27 Kasım 2026 · 30 Kasım 2026 revizyonu · Dört ayrı sentetik dosyadan karşılaştırma örnekleri. Bu raporun yeni Aşama 7 kimlikleri `K-101`–`K-199`, `E-101`–`E-199` ve `H-101`–`H-199` aralığındadır. `Devredilebilir` kapsamlar için Aşama 2 ve 3 kararları senaryo varsayımıdır. K-101–K-106 bu kesitin kurgusal girdileridir. Önceki kayıtlar bağlantılı Aşama 6 örneklerinden gelir. Kaynak raporlardaki diğer kapsam ve açıklar kendi kayıtlarında izlenir.
 
 ## Devir ve hazırlık
 
@@ -19,7 +19,7 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | Devir no. | Kaynak rapor, dosya yolu, tarih ve sürüm | Faaliyet, alt kapsam ve ortam no. | Kaynak kimlikleri | Devralınan durum, kanıt sınırı ve etkisi |
 | --- | --- | --- | --- | --- |
 | 1 | [KurguArşiv Aşama 6][arsiv] · 27.11.2026 revizyonu · Rapor sürümü belirtilmedi | A-010 · Birincil kayıt, kurum içi yedek ve geri yükleme · 1, 2 ve 3 | K-001, K-002, K-003, K-004, H-001, H-007, E-001, E-004, E-009 | Olgular test kapsamıyla sınırlı. E-004 kaynak güncelliği ve E-009 yöntem seçimi açık. Saklamanın işleme şartı ve süre gerekçesi E-001’de açık. |
-| 2 | [KurguAtölye Aşama 6][atolye] · 27.11.2026 · Rapor sürümü belirtilmedi | A-011 · Talep, yanıt ve alıcı kopyası · 2 ve 3 | K-012, K-013, K-014, H-011, E-011 | Sentetik yanıt ve alıcı bildirimi teslim edildi. E-011 yalnız ortam 3 alıcı işlemi ve doğrulamasında açık. |
+| 2 | [KurguAtölye Aşama 6][atolye] · 27.11.2026 · Rapor sürümü belirtilmedi | A-011 · Talep, yanıt ve alıcı kopyası · 2 ve 3 | K-012, K-013, K-014, H-011, E-011 | Sentetik yanıt ve alıcı bildirimi teslim edildi. E-011 yalnız ortam 3 alıcı kopyasının işlemi ve doğrulamasında açık. Ortam 2’deki veri sorumlusu işlemi K-013 kapsamındadır ve E-011’e dahil değildir. |
 | 3 | [Kanıt sınırları Aşama 6][sinir] · 27.11.2026 · Rapor sürümü belirtilmedi | A-012 · İlk ve ikinci talep · 2 ve 3 | K-022, K-023, H-021, E-021, E-022 | İlk yanıtın gerekçesi ve ikinci yanıtın teslimi ayrı açıklar olarak taşındı. |
 | 5 | [KurguArşiv Aşama 6][arsiv] · 27.11.2026 revizyonu · Rapor sürümü belirtilmedi | A-010 · Olası sağlayıcı arşivi · Ortam no. belirtilmedi | K-005, E-006 | K-005 mimari seçeneği gösteriyor. Fiilî sağlayıcı kopyası, kapsamı, rolü ve akış açık. |
 
@@ -28,23 +28,23 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | Kanıt kimliği | Kaynak veya konum | Tarih veya sürüm | Ortam ve tür | Gösterdiği olgu ve sınırı |
 | --- | --- | --- | --- | --- |
 | K-101 | KurguArşiv destek portalı aydınlatma alıntısı | v3 · 25.11.2026 | Sentetik metin alıntısı | Tüm destek kayıtlarının ve kopyalarının kapanıştan 30 gün sonra silineceği beyanı. Sunum olayı ve üretim uygulaması paylaşılmadı. |
-| K-102 | KurguBildirim aydınlatma alıntısı ve olay özeti | v2 · 12–14.11.2026 | Sentetik portal ve SMS tatbikatı | Metin alıcı grubu olarak takvim işletmecisini bildiriyor. Katılım iletişim alanı kulüpten 12.11 alındı, SMS sağlayıcısına 13.11 09.00’da aktarıldı, ilk iletişim 13.11 11.00’de kuruldu. İlk aydınlatma sunumu 14.11’de gözlendi. |
-| K-103 | KurguBildirim ekran kaydı | v2 · 14.11.2026 | Sentetik portal | Bilgilendirme ve rıza tek birleşik metin ve onay düğmesiyle sunuluyor. Tek tıklama kaydı var. |
-| K-104 | İki başvurunun maskelenmiş alım özeti | 18–19.11.2026 | Sentetik test portalı | Başvurular sırasıyla 18 ve 19 Kasım’da ulaştı. Her iki başvurunun hesabı sentetik doğrulamada eşleşti. Başvuru ve yanıt kanıtları ayrı. |
+| K-102 | KurguBildirim aydınlatma alıntısı ve olay özeti | v2 · 12–14.11.2026 | Sentetik portal ve SMS tatbikatı | Metin alıcı grubu olarak takvim işletmecisini bildiriyor. İşlenen veri kategorileri metinde listelenmiyor. Aktarılan alanlar ad ve cep telefonu. Katılım iletişim alanı kulüpten 12.11 alındı, SMS sağlayıcısına 13.11 09.00’da aktarıldı, ilk iletişim 13.11 11.00’de kuruldu. İlk aydınlatma sunumu 14.11’de gözlendi. |
+| K-103 | KurguBildirim ekran kaydı | v2 · 14.11.2026 | Sentetik portal | Bilgilendirme ve rıza tek birleşik metin ve onay düğmesiyle sunuluyor. Ayrı başlık veya ayrı beyan yok. Tek tıklama kaydı hem okundu bilgisi hem rıza olayı olarak tutuluyor. |
+| K-104 | İki başvurunun maskelenmiş alım özeti | 18–19.11.2026 | Sentetik test portalı | Başvurular sırasıyla 18 ve 19 Kasım’da ulaştı. Her iki başvurunun hesabı sentetik doğrulamada maskelenmiş olarak eşleşti. Portalın başvuru amacına yönelik geliştirildiğine ilişkin belge sunulmadı. Başvuru ve yanıt kanıtları ayrı. |
 | K-105 | KurguBildirim başvuru dosyası özeti | 18–21.11.2026 | Sentetik yazılı başvuru ve yanıt | Kimlik kontrolü kayda alınmış başvuru 18.11’de tebliğ edildi. 20.11 iç kararı, ortak kayıtta başka kişilere ait veriler olduğu gerekçesiyle ret içeriyor. 21.11’de teslim edilen yanıt yalnız ret sonucunu bildiriyor. |
 | K-106 | KurguAtölye sağlayıcı sözleşmesi alıntısı | v1 §8 · 01.11.2026 | Sentetik sözleşme | Kapsamdaki kayıtların ana kopyadan, yedekten ve geri yüklenen kopyadan silinmesi taahhüdü var. Sağlayıcı işlem veya denetim kaydı sunulmadı. |
 
 ## Aydınlatma içeriği
 
-| Devir no. | Metin sürümü ve kişi grubu | Veri sorumlusu ve temsilci | Amaç | Alıcı grubu ve aktarım amacı | Toplama yöntemi ve hukuki sebep | Kişinin hakları | Fiilî karşılaştırma, kaynak ve açık kayıt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 4 | v2 · Etkinlik katılımcısı · K-102 | KurguBildirim · Temsilci bilgisi açık | Katılım hatırlatması | Takvim işletmecisi · Takvime ekleme | Kulüp listesinden elektronik alım · İşleme şartı kaydı açık | Başvuru bağlantısı var · Haklar metninin tamamı açık | Çelişkili · K-102’de fiilî SMS sağlayıcısı ve mesaj amacı gözlendi. Açıklanan grubu ve akışı karşılaştır. H-101, H-102, E-101 |
+| Devir no. | Metin sürümü ve kişi grubu | Veri sorumlusu ve temsilci | İşlenen kişisel veriler ve kategorileri | Amaç | Alıcı grubu ve aktarım amacı | Toplama yöntemi ve hukuki sebep | Kişinin hakları | Fiilî karşılaştırma, kaynak ve açık kayıt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 4 | v2 · Etkinlik katılımcısı · K-102 | KurguBildirim · Temsilci bilgisi açık | Metinde listelenmemiş · Akışta ad ve cep telefonu gözlendi · K-102, E-108 | Katılım hatırlatması | Takvim işletmecisi · Takvime ekleme | Kulüp listesinden elektronik alım · İşleme şartı kaydı açık | Başvuru bağlantısı var · Haklar metninin tamamı açık | Çelişkili · K-102’de fiilî SMS sağlayıcısı ve mesaj amacı gözlendi. Metin düzeltmesinden önce sağlayıcının kimliği, rolü, aktarılan alanlar ve alt sağlayıcılar Aşama 3 ve 5 üzerinden belirlenir. H-101, H-102, E-101 |
 
 ## Aydınlatma kanalı, zamanı ve ispatı
 
-| Devir no. | Elde etme kaynağı ve zamanı | Yeni amaç, ilk iletişim veya ilk aktarım | Kanal, sunulan sürüm ve zaman | Aydınlatma ve açık rıza olayları | Kanıt kapsamı, durum ve açık kayıt |
-| --- | --- | --- | --- | --- | --- |
-| 4 | Dolaylı · Kulüpten 12.11.2026’da alım | İlk aktarım 13.11 09.00 · İlk iletişim 13.11 11.00 | Portal v2 · İlk gösterim 14.11 | Birleşik metin ve tek onay düğmesi · K-103 | Sentetik akışta sunum her iki olaydan sonra. Aydınlatma ve rıza olaylarının bağımsız kanıtı açık. K-102, K-103, H-102, H-105, E-102, E-103 |
+| Devir no. | Elde etme kaynağı ve zamanı | Yeni amaç, ilk iletişim veya ilk aktarım | Kanal, sunulan sürüm ve zaman | Aydınlatma ve açık rıza olayları | 2026/347 metin ve beyan ayrımı | Kanıt kapsamı, durum ve açık kayıt |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4 | Dolaylı · Kulüpten 12.11.2026’da alım | İlk aktarım 13.11 09.00 · İlk iletişim 13.11 11.00 | Portal v2 · İlk gösterim 14.11 | Birleşik metin ve tek onay düğmesi · K-103 | Sentetik olay ayrımı karşılamıyor. Ayrı metin, başlık ve beyan yok. Okundu bilgisi rıza olayıyla aynı kayıtta. İşleme Aşama 4’te başka sebebe dayanıyorsa ayrıca rıza istenmesi fark olarak kaydedilir. K-103, H-105 | Sentetik akışta sunum her iki olaydan sonra. Aydınlatma ve rıza olaylarının bağımsız kanıtı açık. K-102, K-103, H-102, H-105, E-102, E-103 |
 
 ## Saklama ve imha açıklamalarının karşılaştırılması
 
@@ -54,21 +54,30 @@ Rapor niteliği: Sentetik metodoloji taslağı
 
 ## İlgili kişi başvuruları
 
-| Başvuru no. | Devir no. | Hak ve talep kapsamı | Kanal, muhatap ve başvuru tarihi | Kimlik veya temsil kontrolü | Sonuçlandırma ve şikâyet süresi incelemesi | Kanıt ve açık kayıt |
+| Başvuru no. | Devir no. | Hak ve talep kapsamı | Kanal ve Tebliğ m. 5 dayanağı | Muhatap ve başvuru tarihi | Kimlik veya temsil kontrolü ve maskeleme | Kanıt ve açık kayıt |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 2 | m. 11/1-e · Yok etme, ortam 2 ve 3 | KurguAtölye · 02.11.2026 · Kanal açık | Kayıt özeti isteniyor. | Aşama 6’daki 02.12.2026 son tarih kaydı alındı. Kanal ve tarih dayanağı doğrulanacak. | [KurguAtölye Aşama 6][atolye] K-012, E-011 · Aşama 7 E-106 |
-| 2 | 3 | m. 11/1-e · İlk yok etme talebi, test ortam 2 | Test portalı · Veri sorumlusu · 18.11.2026 | Sentetik hesap doğrulandı · K-104 | 30 günlük sonuçlandırma eşiği 18.12.2026. Yanıtın gerekçesi için m. 14 incelemesi açık. | K-104, H-101 · [Kanıt sınırları Aşama 6][sinir] K-022, E-021 |
-| 3 | 3 | m. 11/1-e · İkinci yok etme talebi, test ortam 3 | Test portalı · Veri sorumlusu · 19.11.2026 | Sentetik hesap doğrulandı · K-104 | 30 günlük sonuçlandırma eşiği 19.12.2026. Öğrenme tarihi açık. | K-104, H-101, H-104 · [Kanıt sınırları Aşama 6][sinir] K-023, E-022 |
-| 4 | 4 | m. 11/1-b · Katılım kaydına ilişkin bilgi | Yazılı · KurguBildirim · Tebliğ 18.11.2026 | Maskelenmiş doğrulama · K-105 | 30 günlük sonuçlandırma eşiği 18.12.2026. Ret ve öğrenme zamanı için m. 14 kontrolü. | K-105, H-101, H-103, H-104, E-105, E-107 |
+| 1 | 2 | m. 11/1-e · Yok etme, ortam 2 ve 3 | Kanal açık · m. 5/1 dayanağı doğrulanmadı | KurguAtölye · 02.11.2026 · Tarih dayanağı açık | Kayıt özeti isteniyor. | [KurguAtölye Aşama 6][atolye] K-012 · Aşama 7 E-106 |
+| 2 | 3 | m. 11/1-e · İlk yok etme talebi, test ortam 2 | Test portalı · Başvuru amacına yönelik uygulama niteliği belgelenmedi · K-104 | Veri sorumlusu · 18.11.2026 ulaşma | Sentetik hesap eşleşmesi, maskelenmiş kayıt · K-104 | K-104, H-101, H-103, E-109 · [Kanıt sınırları Aşama 6][sinir] K-022, E-021 |
+| 3 | 3 | m. 11/1-e · İkinci yok etme talebi, test ortam 3 | Test portalı · Başvuru amacına yönelik uygulama niteliği belgelenmedi · K-104 | Veri sorumlusu · 19.11.2026 ulaşma | Sentetik hesap eşleşmesi, maskelenmiş kayıt · K-104 | K-104, H-101, H-103, E-109 · [Kanıt sınırları Aşama 6][sinir] K-023, E-022 |
+| 4 | 4 | m. 11/1-b · Katılım kaydına ilişkin bilgi | Yazılı · m. 5/1 · K-105 | KurguBildirim · Tebliğ 18.11.2026 | Maskelenmiş doğrulama · K-105 | K-105, H-101, H-103, E-105, E-107 |
 
 ## Başvuru kararı, yanıt ve teslim
 
-| Başvuru no. | Hak ve talep kapsamı | Karar, tarih ve iç gerekçe | İlgili kişiye açıklanan karar gerekçesi | İmha yöntemi ve açıklanan gerekçesi | Yanıt içeriği ve gönderim | Teslim veya öğrenme | Kanıt kapsamı, durum ve açık kayıt |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | m. 11/1-e · Yok etme, ortam 2 ve 3 | Kabul · 09.11.2026 yöntem kararı | İşleme şartlarının sona erdiği sentetik senaryo | Yok etme talebine karşı silme seçimi. Erişim ve yeniden kullanım kontrolü yanıtta açıklandı. | 10.11.2026 yanıtı ve yöntem gerekçesi | 10.11 teslim kaydı | Test arşivi için açıklama ve teslim kayıtlı. [KurguAtölye Aşama 6][atolye] K-012, K-013, E-011 |
-| 2 | m. 11/1-e · İlk yok etme talebi, test ortam 2 | Kabul · 18.11 iç kararı ve silme gerekçesi | Kabul bildirimi | İç gerekçe kayıtlı. İlgili kişiye yöntem gerekçesi açıklanmamış. | Teslim edilen yanıt silme sonucunu bildiriyor. | Yanıt teslimi kayıtlı. | [Kanıt sınırları Aşama 6][sinir] K-022, H-021 ve E-021 · Açıklama içeriği açık. |
-| 3 | m. 11/1-e · İkinci yok etme talebi, test ortam 3 | Kabul · 19.11 yöntem kararı | Yanıt örneğinde kayıtlı | Gerekçe yanıt metninde. İlgili kişiye ulaşması açık. | Gerekçe yazılmış ve gönderim kayıtlı. | Teslim ve öğrenme kanıtı açık. | [Kanıt sınırları Aşama 6][sinir] K-023, E-022 · Gönderim teslimden ayrı. |
-| 4 | m. 11/1-b · Katılım kaydına ilişkin bilgi | Ret · 20.11 · Ortak kayıtta üçüncü kişilerin bilgileri bulunması | Teslim edilen yanıtta ret gerekçesi yok. | — · Bilgi başvurusu | Yanıt yalnız ret sonucunu içeriyor. | 21.11 teslim kaydı. | K-105 ile ret kararı ve teslim olgusu doğrulandı. Açıklama farkı E-105’te açık. H-101, H-103 |
+| Başvuru no. | Hak ve talep kapsamı | Karar, tarih ve iç gerekçe | Ayrıştırma veya maskeleme olanağı | İlgili kişiye açıklanan karar gerekçesi | İmha yöntemi ve açıklanan gerekçesi | Yanıt içeriği ve gönderim | Teslim veya öğrenme | Kanıt kapsamı, durum ve açık kayıt |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | m. 11/1-e · Yok etme, ortam 2 ve 3 | Kabul · 09.11.2026 yöntem kararı | — · Talep yalnız başvuru sahibinin kaydına ilişkin | İşleme şartlarının sona erdiği sentetik senaryo | Yok etme talebine karşı silme seçimi. Erişim ve yeniden kullanım kontrolü yanıtta açıklandı. | 10.11.2026 yanıtı ve yöntem gerekçesi | 10.11 teslim kaydı | Test arşivi için açıklama ve teslim kayıtlı. [KurguAtölye Aşama 6][atolye] K-012, K-013, E-011 |
+| 2 | m. 11/1-e · İlk yok etme talebi, test ortam 2 | Kabul · 18.11 iç kararı ve silme gerekçesi | — · Tek kayıt | Kabul bildirimi | İç gerekçe kayıtlı. İlgili kişiye yöntem gerekçesi açıklanmamış. | Teslim edilen yanıt silme sonucunu bildiriyor. | Yanıt teslimi kayıtlı. | [Kanıt sınırları Aşama 6][sinir] K-022, H-021 ve E-021 · Açıklama içeriği açık. |
+| 3 | m. 11/1-e · İkinci yok etme talebi, test ortam 3 | Kabul · 19.11 yöntem kararı | — · Tek kayıt | Yanıt örneğinde kayıtlı | Gerekçe yanıt metninde. İlgili kişiye ulaşması açık. | Gerekçe yazılmış ve gönderim kayıtlı. | Teslim ve öğrenme kanıtı açık. | [Kanıt sınırları Aşama 6][sinir] K-023, E-022 · Gönderim teslimden ayrı. |
+| 4 | m. 11/1-b · Katılım kaydına ilişkin bilgi | Ret · 20.11 · Ortak kayıtta üçüncü kişilerin bilgileri bulunması | Araştırılmadı · Başvuru sahibinin alanlarının ayrıştırılması veya üçüncü kişi alanlarının maskelenmesi açık | Teslim edilen yanıtta ret gerekçesi yok. | — · Bilgi başvurusu | Yanıt yalnız ret sonucunu içeriyor. | 21.11 teslim kaydı. | K-105 ile ret kararı ve teslim olgusu doğrulandı. Ret kapsamı, kısmi cevap olanağı ve açıklama farkı E-105’te açık. H-101, H-103 |
+
+## Cevap ve şikâyet süreleri
+
+| Başvuru no. | Başvuru tarihi | Cevap süresinin sonu | Cevap durumu | Öğrenme tarihi ve kanıtı | Şikâyet süresi | Kanıt ve açık kayıt |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 02.11.2026 · Kanal ve tarih dayanağı açık | 02.12.2026 · Koşullu | Süresinde cevap · 10.11.2026 teslim | 10.11.2026 · Teslim kaydı öğrenme olarak doğrulanacak · K-013 | Öğrenmeden itibaren 30 gün · 10.12.2026 · Başvurudan 60 gün sınırı uygulanmaz · Koşullu | K-012, K-013, H-104, E-106 |
+| 2 | 18.11.2026 | 18.12.2026 | Süresinde cevap · Teslim K-022’de kayıtlı | 18.11.2026 · K-022 kaydının tarihi · Öğrenme olarak doğrulanacak | Öğrenmeden itibaren 30 gün · 18.12.2026 · Başvurudan 60 gün sınırı uygulanmaz · Koşullu | K-022, H-104 · Gerekçe eksikliği E-021’de ayrı |
+| 3 | 19.11.2026 | 19.12.2026 | Teslim kanıtı yok · Gönderim kayıtlı | Doğrulanamadı · K-023 | Öğrenmeye bağlı süre başlatılmadı · Cevap süresinin sonu korunur | K-023, H-104, E-022 |
+| 4 | 18.11.2026 · Yazılı başvuruda tebliğ | 18.12.2026 | Süresinde cevap · 21.11.2026 teslim | 21.11.2026 · Teslim kaydı · K-105 | Öğrenmeden itibaren 30 gün · 21.12.2026 · Başvurudan 60 gün sınırı uygulanmaz | K-105, H-104 · Ret gerekçesi ve kapsamı E-105’te ayrı |
 
 ## Üçüncü kişi bildirimi ve işlem takibi
 
@@ -94,9 +103,11 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | E-102 · Aşama 7 | 4 | İlk gösterim, testte ilk aktarım ve iletişimden sonra | Sürüm ve kişi grubuna bağlı önceki gösterim veya teslim izi | KurguBildirim · Aşama 7 · Zamanı olay sırasıyla doğrula. |
 | E-103 · Aşama 7 | 4 | Ayrı aydınlatma ve rıza işlemleri | Sürüm, ekran adımları ve ayrı işlem kanıtları | KurguBildirim · Aşama 4 ve 7 · İşleme şartı kontrolünü Aşama 4 ile eşleştir. |
 | E-104 · Aşama 7 | 1 | Tüm kopyalara ilişkin süre beyanının fiilî dayanağı | Birincil kayıt ve kopyalar için maskelenmiş üretim ayarı ve işlem kanıtı | KurguArşiv · Aşama 6 ve 7 · Politika, ayar ve uygulamayı ayrı doğrula. |
-| E-105 · Aşama 7 | 4 | Ret gerekçesinin ilgili kişiye açıklanması | İç karar, gerekçeyi içeren yanıt ve teslim izi | KurguBildirim · Aşama 7 · Ret sonucu ile gerekçe içeriğini ayrı doğrula. |
+| E-105 · Aşama 7 | 4 | Ret gerekçesinin ilgili kişiye açıklanması, ret kapsamı ve üçüncü kişi alanları maskelenerek kısmi cevap olanağı | İç karar, gerekçeyi içeren yanıt, ortak kaydın maskelenmiş alan yapısı ve teslim izi | KurguBildirim · Aşama 7 · Ret sonucu, kapsamı ve gerekçe içeriğini ayrı doğrula. |
 | E-106 · Aşama 7 | 2 | Başvuru kanalı ve kimlik kontrolünün dayanağı | Maskelenmiş başvuru alım ve doğrulama özeti | KurguAtölye · Aşama 7 · Süre ve muhatap kaydı başvuruya bağlanır. |
-| E-107 · Aşama 7 | 4 | Başvuru Tebliği arşiv kopyasının işlem tarihindeki sürümle karşılaştırılması | RG 10.03.2018, 30356 nüshası ve varsa ilgili değişiklik kaydı | Hukuk ekibi · Aşama 7 · İşlem tarihinde yürürlükteki hüküm doğrulanır. |
+| E-107 · Aşama 7 | 4 | Başvuru Tebliği m. 5 ve 6 için arşiv kopyası ile RG nüshasının madde bazında karşılaştırılması ve RG nüshasının proje kaynak arşivine eklenmesi | RG 10.03.2018, 30356 nüshasının arşiv kopyası, madde bazında karşılaştırma notu ve değişiklik kontrolü | Hukuk ekibi · Aşama 7 · Karşılaştırma tamamlanmadan Tebliğ’e dayalı kesin sonuç verilmez. |
+| E-108 · Aşama 7 | 4 | Aydınlatma metninde işlenen veri ve kategorileri yok | Metnin tam sürümü ve akıştaki alan listesi | KurguBildirim · Aşama 7 · Kategoriler fiilî alanlarla karşılaştırılır. |
+| E-109 · Aşama 7 | 3 | Test portalının başvuru amacına yönelik uygulama niteliği | Portalın amacını, işletenini ve başvuru alımını gösteren belge | Veri sorumlusu · Aşama 7 · Kanal dayanağı doğrulanınca başvuru tarihi kesinleşir. |
 
 ## Hukuki kaynak kaydı
 
@@ -104,7 +115,7 @@ Rapor niteliği: Sentetik metodoloji taslağı
 | --- | --- | --- | --- | --- |
 | H-101 | [6698 sayılı Kanun · resmî kurum kopyası](https://ceyhansolsahil.gov.tr/wp-content/uploads/2025/08/1.5.6698.pdf) | m. 10, 11, 13 ve 14 | RG 07.04.2016 · 29677 | 27.11.2026 · Kurum kopyası okundu. Örnek tarihlerinde güncellik ayrıca incelenir. |
 | H-102 | [Aydınlatma Tebliği · Kurum yayını](https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig) | m. 4–6 | RG 10.03.2018 · 30356 · 28.04.2019 değişikliği · 30758 | 27.11.2026 · Kurum yayınının indekslenen metni. Örnek işlem tarihindeki sürüm incelemeye açık. |
-| H-103 | [Başvuru Tebliği · Resmî Gazete bağlantısı](https://resmigazete.gov.tr/eskiler/2018/03/20180310-6.htm) · [Adıyaman Üniversitesi arşiv kopyası](https://static.adiyaman.edu.tr/files/73/tr/sayfalar/mevzuat/veri%20sorumlusuna%20ba%C5%9Fvuru%20usul%20ve%20esaslar%C4%B1%20hakk%C4%B1nda%20tebli%C4%9F_3359629.pdf) | m. 5–6 · Başvuru tarihi, cevap ve bildirim | RG 10.03.2018 · 30356 | 27.11.2026 · RG dizininde yayım doğrulandı. RG metni zaman aşımına uğradı. Üniversite arşiv kopyası okundu. İşlem tarihi sürümü E-107’de açık. |
+| H-103 | [Başvuru Tebliği · Resmî Gazete bağlantısı](https://resmigazete.gov.tr/eskiler/2018/03/20180310-6.htm) · [Adıyaman Üniversitesi arşiv kopyası](https://static.adiyaman.edu.tr/files/73/tr/sayfalar/mevzuat/veri%20sorumlusuna%20ba%C5%9Fvuru%20usul%20ve%20esaslar%C4%B1%20hakk%C4%B1nda%20tebli%C4%9F_3359629.pdf) | m. 5–6 · Başvuru tarihi, cevap ve bildirim | RG 10.03.2018 · 30356 | 27.11.2026 · RG dizininde yayım doğrulandı, RG metni zaman aşımına uğradı, üniversite arşiv kopyası okundu. 30.11.2026 · RG nüshasına erişildi: 10 Mart 2018, Sayı 30356, Kişisel Verileri Koruma Kurumu. m. 5 kanal ve başvuru tarihi kuralları, m. 6 cevap fıkraları ve m. 8 yayımla yürürlük hükmü okundu. Sayfada değişiklik notu görülmedi. Arşiv kopyasıyla madde bazında karşılaştırma E-107’de açık. |
 | H-104 | [Kurulun 2019/9 sayılı kararı](https://www.kvkk.gov.tr/Icerik/5358/Kamuoyu-Duyurusu) | Cevap ve şikâyet süreleri | 24.01.2019 | 27.11.2026 · Kurum yayınının indekslenen metni. Somut tarihlerin kanıtı ayrıca kontrol edilir. |
 | H-105 | [Kurulun 2026/347 sayılı İlke Kararı duyurusu](https://www.kvkk.gov.tr/Icerik/8710/veri-sorumlulari-tarafindan-acik-riza-ve-aydinlatma-metinlerinin-ayri-ayri-duzenlenmesi-gerektigi-hakkinda-kisisel-verileri-koruma-kurulunun-18-02-2026-tarihli-ve-2026-347-sayili-ilke-kararina-iliskin-kamuoyu-duyurusu) | Aydınlatma ve rıza metinlerinin ayrı düzenlenmesi | 18.02.2026 karar · RG 24.03.2026 · 33203 | 27.11.2026 · Kurum duyurusunun indekslenen metni. Sentetik olay yayım tarihinden sonra. |
 
